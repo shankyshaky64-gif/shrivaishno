@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rider Partner App — Shri Vaishno Sudh Soyabeen Chaap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #fc8019;
+      --orange-dark: #e06704;
+      --orange-soft: #fff4ea;
+      --green: #1ba672;
+      --green-dark: #138258;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --ink: #181a20;
+      --sub: #525665;
+      --muted: #7c8191;
+      --line: #e5e7eb;
+      --shadow: 0 4px 16px rgba(24, 26, 32, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 14px;
+      padding-bottom: 42px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .top-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .logo-box {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    }
+    .pill-live { background: #eafaf2; color: var(--green-dark); border: 1px solid #86efac; }
+    .pill-warn { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 13px;
+      font-family: inherit; font-weight: 800; font-size: 12.5px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; transition: 0.15s;
+    }
+    .btn-ghost { background: #f3f4f6; color: var(--ink); border: 1px solid #d1d5db; }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-orange:hover { background: var(--orange-dark); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    .login-box {
+      max-width: 440px; margin: 36px auto; background: var(--card);
+      border-radius: 20px; padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--line);
+    }
+    .login-box h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .login-box p { font-size: 13px; color: var(--sub); margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 12px; font-weight: 800; color: var(--sub); }
+    .field select, .field input {
+      padding: 10px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      font-family: inherit; font-size: 13.5px; font-weight: 600; background: #fff;
+    }
+
+    .profile-strip {
+      background: var(--card); border-radius: 16px; padding: 14px 18px;
+      box-shadow: var(--shadow); border: 1px solid var(--line); margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border-radius: 18px; padding: 18px;
+      box-shadow: var(--shadow); border: 1.5px solid var(--line);
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .card.urgent { border-color: var(--orange); background: #fffdfb; }
+    .card-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px dashed var(--line);
+    }
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap;
+    }
+    .b-pending { background: #fff8eb; color: #b45309; border: 1px solid #fcd34d; }
+    .b-ready { background: #eafaf2; color: #15803d; border: 1px solid #86efac; }
+    .b-picked { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .b-prep { background: #fff4ea; color: #e06704; border: 1px solid #fdba74; }
+    .b-done { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+
+    .stopwatch-box {
+      background: #181a20; color: #fff; border-radius: 12px; padding: 9px 12px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700;
+    }
+    .stopwatch-time { font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 800; color: #fbbf24; }
+    .stopwatch-time.stopped { color: #86efac; }
+
+    .info-box {
+      background: #f8f9fb; border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .row-between { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .lbl { color: var(--muted); font-weight: 700; }
+    .val { color: var(--ink); font-weight: 800; text-align: right; }
+
+    .lock-banner {
+      background: #fef2f2; border: 1px dashed #fca5a5; color: #991b1b;
+      border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 700;
+    }
+
+    .items-ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .items-ul li { display: flex; justify-content: space-between; gap: 8px; }
+
+    .total-box {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 9px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 800;
+    }
+
+    .empty {
+      background: var(--card); border-radius: 16px; padding: 28px; text-align: center;
+      color: var(--muted); font-weight: 700; border: 1px solid var(--line);
+    }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(14px);
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="loginScreen" class="login-box">
+    <h2>🛵 Rider Account Sign In</h2>
+    <p>Apna personal rider account select karein. Sign in karte hi live GPS location permission accept karni hogi taaki live location hamesha sync rahe.</p>
+
+    <div class="field">
+      <label for="riderAccountSelect">Rider Account</label>
+      <select id="riderAccountSelect">
+        <option value="Rider 1" data-phone="9876500001" data-pin="1111">Rider 1 (Default PIN: 1111)</option>
+        <option value="Rider 2" data-phone="9876500002" data-pin="2222">Rider 2 (Default PIN: 2222)</option>
+        <option value="Rider 3" data-phone="9876500003" data-pin="3333">Rider 3 (Default PIN: 3333)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="riderContactInput">Rider Contact Number</label>
+      <input type="tel" id="riderContactInput" value="9876500001" placeholder="10-digit mobile number" />
+    </div>
+
+    <div class="field">
+      <label for="riderPinInput">Rider PIN</label>
+      <input type="password" id="riderPinInput" value="1111" placeholder="Enter PIN" />
+    </div>
+
+    <button type="button" id="riderSignInBtn" class="btn btn-green" style="width:100%;padding:12px;">
+      📍 Accept Live Location & Sign In
+    </button>
+    <p id="loginErrorMsg" style="color:#b91c1c;font-size:12px;font-weight:700;margin-top:10px;margin-bottom:0;"></p>
+  </div>
+
+  <div id="riderAppScreen" class="wrap" style="display:none;">
+    <div class="top-card">
+      <div class="brand-row">
+        <div class="logo-box">🛵</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h1 style="font-size:18px;font-weight:800;" id="activeRiderHeading">Rider Console</h1>
+            <span id="gpsStatusPill" class="pill pill-warn">● Locating GPS...</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);" id="riderSubMeta">Shri Vaishno Sudh Soyabeen Chaap • Abohar</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="refreshGpsBtn" class="btn btn-ghost">📍 Sync Location</button>
+        <button type="button" id="riderLogoutBtn" class="btn btn-danger">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="profile-strip">
+      <div><strong>📞 Contact:</strong> <span id="profilePhoneText">-</span></div>
+      <div><strong>🏪 Restaurant ETA:</strong> <span id="profileEtaText">Calculating...</span></div>
+      <div><strong>📡 Live GPS:</strong> <span id="profileCoordsText">Waiting for GPS...</span></div>
+    </div>
+
+    <div id="ordersGrid" class="grid"></div>
+    <p id="emptyMsg" class="empty" style="display:none;">Aapke account ke liye abhi koi active assigned order nahi hai.</p>
+  </div>
+
+  <div id="toast" class="toast">Updated</div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      onSnapshot,
+      doc,
+      setDoc,
+      updateDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCeVxGr5pIeEqUKAl9mF6g-nZ2Vsc_bXIQ",
+      authDomain: "shri-vaishno-sudh-soya-chaap.firebaseapp.com",
+      projectId: "shri-vaishno-sudh-soya-chaap",
+      storageBucket: "shri-vaishno-sudh-soya-chaap.firebasestorage.app",
+      messagingSenderId: "562440040885",
+      appId: "1:562440040885:web:0c43d41ac598e7ea68e9fc",
+      measurementId: "G-N0SQTPBNC2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Restaurant coordinates (Abohar)
+    const SHOP_LAT = 30.1445;
+    const SHOP_LNG = 74.1995;
+    const SESSION_KEY = "sv_rider_session_v2";
+
+    let currentRider = null;
+    let latestLocation = null; // { lat, lng, link, etaMins, distKm }
+    let watchId = null;
+    let latestOrders = [];
+
+    const loginScreen = document.getElementById("loginScreen");
+    const riderAppScreen = document.getElementById("riderAppScreen");
+    const riderAccountSelect = document.getElementById("riderAccountSelect");
+    const riderContactInput = document.getElementById("riderContactInput");
+    const riderPinInput = document.getElementById("riderPinInput");
+    const loginErrorMsg = document.getElementById("loginErrorMsg");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const toRad = d => (d * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function computeEtaToShop(lat, lng) {
+      const distKm = Number(haversineKm(lat, lng, SHOP_LAT, SHOP_LNG).toFixed(2));
+      const etaMins = Math.max(1, Math.round((distKm / 24) * 60)); // ~24 km/h city bike avg
+      return { distKm, etaMins };
+    }
+
+    riderAccountSelect.addEventListener("change", () => {
+      const opt = riderAccountSelect.selectedOptions[0];
+      riderContactInput.value = opt.dataset.phone || "";
+      riderPinInput.value = opt.dataset.pin || "";
+    });
+
+    async function pushLocationToCloud(pos) {
+      if (!currentRider) return;
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const link = `https://maps.google.com/?q=${lat},${lng}`;
+      const { distKm, etaMins } = computeEtaToShop(lat, lng);
+      latestLocation = { lat, lng, link, distKm, etaMins };
+
+      document.getElementById("gpsStatusPill").className = "pill pill-live";
+      document.getElementById("gpsStatusPill").textContent = "● Live Location ON";
+      document.getElementById("profileEtaText").textContent = `${etaMins} min (${distKm} km to restaurant)`;
+      document.getElementById("profileCoordsText").textContent = `${lat}, ${lng}`;
+
+      const riderDocId = currentRider.name.toLowerCase().replace(/\s+/g, "_");
+      try {
+        await setDoc(doc(db, "riderProfiles", riderDocId), {
+          name: currentRider.name,
+          phone: currentRider.phone,
+          isOnline: true,
+          lat,
+          lng,
+          mapLink: link,
+          distanceToShopKm: distKm,
+          etaToShopMins: etaMins,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        // Update accepted/active orders assigned to this rider
+        const myAcceptedOrders = latestOrders.filter(snap => {
+          const d = snap.data();
+          return d.assignedRider === currentRider.name &&
+                 d.riderAccepted === true &&
+                 d.status !== "Delivered";
+        });
+
+        await Promise.all(myAcceptedOrders.map(snap =>
+          updateDoc(doc(db, "orders", snap.id), {
+            riderName: currentRider.name,
+            riderPhone: currentRider.phone,
+            riderMapLink: link,
+            riderCoords: { lat, lng },
+            riderEtaToShopMins: etaMins,
+            riderDistanceToShopKm: distKm,
+            riderLocationUpdatedAt: serverTimestamp()
+          })
+        ));
+      } catch (err) {
+        console.error("Location sync error:", err);
+      }
+    }
+
+    function startContinuousTracking() {
+      if (!navigator.geolocation) {
+        loginErrorMsg.textContent = "Is device/browser mein GPS support nahi hai.";
+        return false;
+      }
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => pushLocationToCloud(pos),
+        () => {},
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => pushLocationToCloud(pos),
+        (err) => {
+          console.warn("watchPosition error:", err);
+          document.getElementById("gpsStatusPill").className = "pill pill-warn";
+          document.getElementById("gpsStatusPill").textContent = "● GPS Permission Needed";
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 3000 }
+      );
+      return true;
+    }
+
+    function enterRiderApp(riderObj) {
+      currentRider = riderObj;
+      loginScreen.style.display = "none";
+      riderAppScreen.style.display = "block";
+      document.getElementById("activeRiderHeading").textContent = `${riderObj.name} — Personal Console`;
+      document.getElementById("profilePhoneText").textContent = riderObj.phone;
+      startContinuousTracking();
+      startOrdersListener();
+    }
+
+    document.getElementById("riderSignInBtn").addEventListener("click", () => {
+      const opt = riderAccountSelect.selectedOptions[0];
+      const expectedPin = opt.dataset.pin;
+      const enteredPin = riderPinInput.value.trim();
+      const phone = riderContactInput.value.trim();
+
+      if (enteredPin !== expectedPin) {
+        loginErrorMsg.textContent = `Galat PIN! ${opt.value} ke liye PIN ${expectedPin} hai.`;
+        return;
+      }
+      if (!phone) {
+        loginErrorMsg.textContent = "Please apna contact number daalein.";
+        return;
+      }
+
+      loginErrorMsg.textContent = "";
+      const riderObj = { name: opt.value, phone };
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(riderObj));
+      enterRiderApp(riderObj);
+    });
+
+    document.getElementById("refreshGpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          pushLocationToCloud(pos);
+          showToast("Live location sync ho gayi");
+        },
+        () => showToast("GPS location nahi mil saki"),
+        { enableHighAccuracy: true }
+      );
+    });
+
+    document.getElementById("riderLogoutBtn").addEventListener("click", () => {
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
+    });
+
+    function getStopwatchText(createdAt, status) {
+      const isStopped = status === "Ready" || status === "Picked-Up" || status === "Out for Delivery" || status === "Delivered";
+      if (!createdAt || typeof createdAt.toDate !== "function") {
+        return { text: isStopped ? "Stopped (Ready)" : "12:00", stopped: isStopped };
+      }
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - createdAt.toDate().getTime()) / 1000));
+      const limitSec = 12 * 60;
+      const remSec = Math.max(0, limitSec - elapsedSec);
+      const mm = String(Math.floor(remSec / 60)).padStart(2, "0");
+      const ss = String(remSec % 60).padStart(2, "0");
+      return {
+        text: isStopped ? `Stopped (${mm}:${ss})` : `${mm}:${ss}`,
+        stopped: isStopped
+      };
+    }
+
+    function renderRiderOrders() {
+      if (!currentRider) return;
+      const grid = document.getElementById("ordersGrid");
+      const emptyMsg = document.getElementById("emptyMsg");
+
+      const mine = latestOrders.filter(snap => {
+        const d = snap.data();
+        return d.assignedRider === currentRider.name && d.status !== "Delivered";
+      });
+
+      if (!mine.length) {
+        grid.innerHTML = "";
+        emptyMsg.style.display = "block";
+        return;
+      }
+      emptyMsg.style.display = "none";
+
+      grid.innerHTML = mine.map(snap => {
+        const d = snap.data();
+        const status = d.status || "New";
+        const isAccepted = Boolean(d.riderAccepted);
+        const isPickedUp = status === "Picked-Up" || status === "Out for Delivery" || Boolean(d.riderPickedUpAt);
+        const shortId = snap.id.slice(-6).toUpperCase();
+        const sw = getStopwatchText(d.createdAt, status);
+        const items = Array.isArray(d.items) ? d.items : [];
+        const itemsHtml = items.map(it =>
+          `<li><span>${esc(it.name)} × ${Number(it.qty) || 1}</span><strong>₹${(Number(it.price) || 0) * (Number(it.qty) || 1)}</strong></li>`
+        ).join("");
+
+        const etaMins = latestLocation ? latestLocation.etaMins : (d.riderEtaToShopMins || "--");
+        const cleanCustPhone = String(d.customerPhone || "").replace(/\D/g, "");
+
+        let badgeClass = "b-prep";
+        let badgeLabel = status.toUpperCase();
+        if (!isAccepted) {
+          badgeClass = "b-pending";
+          badgeLabel = "NEW ASSIGNED — ACCEPT REQ";
+        } else if (status === "Ready") {
+          badgeClass = "b-ready";
+          badgeLabel = "READY AT KITCHEN";
+        } else if (isPickedUp) {
+          badgeClass = "b-picked";
+          badgeLabel = "PICKED-UP";
+        }
+
+        return `
+          <article class="card ${!isAccepted || status === "Ready" ? "urgent" : ""}">
+            <div class="card-top">
+              <div>
+                <div style="font-size:15.5px;font-weight:800;">Order #${esc(shortId)}</div>
+                <div style="font-size:11.5px;color:var(--muted);">Kitchen Status: <strong>${esc(status)}</strong></div>
+              </div>
+              <span class="badge ${badgeClass}">${esc(badgeLabel)}</span>
+            </div>
+
+            <div class="stopwatch-box">
+              <span>⏱ 12-Min Prep Stopwatch</span>
+              <span class="stopwatch-time ${sw.stopped ? "stopped" : ""}">${esc(sw.text)}</span>
+            </div>
+
+            <div class="info-box">
+              <div class="row-between">
+                <span class="lbl">🏪 Restaurant ETA</span>
+                <span class="val">${esc(etaMins)} min</span>
+              </div>
+              <div class="row-between">
+                <span class="lbl">📡 Rider Live GPS</span>
+                <span class="val">${latestLocation ? `${latestLocation.lat}, ${latestLocation.lng}` : "Syncing..."}</span>
+              </div>
+            </div>
+
+            <ul class="items-ul">${itemsHtml}</ul>
+
+            ${!isAccepted ? `
+              <button type="button" class="btn btn-green" style="width:100%;padding:11px;" data-accept-id="${esc(snap.id)}">
+                ✅ Accept Order (Share Live Location & ETA)
+              </button>
+            ` : !isPickedUp ? `
+              <div class="lock-banner">
+                🔒 Customer details & bill tabhi khulenge jab aap restaurant se order <strong>Pick-Up</strong> karke button dabayenge.
+              </div>
+              <button type="button" class="btn btn-orange" style="width:100%;padding:12px;" data-pickup-id="${esc(snap.id)}">
+                📦 Pick-Up Order From Restaurant
+              </button>
+            ` : `
+              <div class="info-box" style="background:#f0fdf4;border-color:#86efac;">
+                <div style="font-weight:800;color:var(--green-dark);margin-bottom:2px;">🔓 Customer & Payment Details</div>
+                <div class="row-between"><span class="lbl">Customer</span><span class="val">${esc(d.customerName || "Customer")}</span></div>
+                <div class="row-between"><span class="lbl">Phone</span><span class="val">${esc(d.customerPhone || "-")}</span></div>
+                <div style="font-size:12.5px;color:var(--ink);white-space:pre-line;"><strong>Address:</strong> ${esc(d.customerAddress || "-")}</div>
+                ${cleanCustPhone ? `<a href="tel:${esc(cleanCustPhone)}" class="btn btn-green" style="margin-top:4px;">📞 Call Customer</a>` : ""}
+              </div>
+              <div class="total-box">
+                <span>Total Bill (Payment)</span>
+                <span>₹${Number(d.totalAmount) || 0}</span>
+              </div>
+            `}
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-accept-id]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          const loc = latestLocation || { lat: SHOP_LAT, lng: SHOP_LNG, link: "", distKm: 0, etaMins: 5 };
+          await updateDoc(doc(db, "orders", btn.dataset.acceptId), {
+            riderAccepted: true,
+            riderAcceptedAt: serverTimestamp(),
+            riderName: currentRider.name,
+            riderPhone: currentRider.phone,
+            riderMapLink: loc.link,
+            riderCoords: { lat: loc.lat, lng: loc.lng },
+            riderEtaToShopMins: loc.etaMins,
+            riderDistanceToShopKm: loc.distKm
+          });
+          showToast("Order accept ho gaya! Details admin ko bhej di gayi hain.");
+        });
+      });
+
+      grid.querySelectorAll("[data-pickup-id]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          const loc = latestLocation || { lat: SHOP_LAT, lng: SHOP_LNG, link: "", distKm: 0, etaMins: 0 };
+          await updateDoc(doc(db, "orders", btn.dataset.pickupId), {
+            status: "Picked-Up",
+            riderPickedUpAt: serverTimestamp(),
+            riderName: currentRider.name,
+            riderPhone: currentRider.phone,
+            riderMapLink: loc.link,
+            riderCoords: { lat: loc.lat, lng: loc.lng },
+            riderEtaToShopMins: loc.etaMins
+          });
+          showToast("Picked-Up mark ho gaya! Customer details & tracking active.");
+        });
+      });
+    }
+
+    setInterval(() => {
+      if (currentRider && latestOrders.length) renderRiderOrders();
+    }, 1000);
+
+    function startOrdersListener() {
+      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snap) => {
+        latestOrders = snap.docs;
+        renderRiderOrders();
+      });
+    }
+
+    const saved = sessionStorage.getItem(SESSION_KEY);
+    if (saved) {
+      try {
+        enterRiderApp(JSON.parse(saved));
+      } catch (_) {}
+    }
+  </script>
+</body>
+</html>

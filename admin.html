@@ -1,0 +1,1996 @@
+       <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Kitchen Console — Shri Vaishno Sudh Soyabeen Chaap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --partner-orange: #fc8019;
+      --partner-orange-dark: #e26a08;
+      --partner-orange-soft: #fff3e8;
+      --partner-green: #1ba672;
+      --partner-green-dark: #14855a;
+      --bg-app: #f2f3f5;
+      --bg-card: #ffffff;
+      --ink-main: #1c1e24;
+      --ink-sub: #535665;
+      --ink-muted: #7e808c;
+      --line: #e6e8ec;
+      --warn-bg: #fff8eb;
+      --warn-border: #f59e0b;
+      --warn-text: #b45309;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #b91c1c;
+      --info-bg: #eef6ff;
+      --info-text: #1d4ed8;
+      --done-bg: #eafaf2;
+      --done-text: #15803d;
+      --shadow-card: 0 4px 16px rgba(28, 30, 36, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--ink-main);
+      padding: 16px;
+      line-height: 1.45;
+    }
+
+    .console-wrap { max-width: 1180px; margin: 0 auto; }
+
+    .partner-header {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .partner-brand { display: flex; align-items: center; gap: 13px; }
+
+    .partner-badge-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, #fc8019 0%, #ff5200 100%);
+      color: #fff; font-weight: 800; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 14px rgba(252, 128, 25, 0.28);
+      flex-shrink: 0;
+    }
+
+    .partner-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .partner-header h1 { font-size: 18px; font-weight: 800; color: var(--ink-main); }
+
+    .live-pill {
+      background: #eafaf2; color: var(--partner-green); border: 1px solid #bcebd4;
+      font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.3px;
+    }
+
+    .partner-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+
+    .outlet-control-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+      border: 1.5px solid var(--line);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .outlet-control-card.is-offline {
+      background: #fff5f5;
+      border-color: #fca5a5;
+    }
+
+    .outlet-status-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .status-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: 0.2s;
+    }
+
+    .status-toggle-pill.online {
+      background: #eafaf2;
+      color: var(--partner-green-dark);
+      border-color: #86efac;
+    }
+
+    .status-toggle-pill.offline {
+      background: #fee2e2;
+      color: var(--danger-text);
+      border-color: #fca5a5;
+    }
+
+    .toggle-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+    }
+    .online .toggle-dot { background: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,0.2); }
+    .offline .toggle-dot { background: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,0.2); }
+
+    .timing-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .time-input-mini {
+      padding: 7px 10px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      background: #fff;
+    }
+
+    .audio-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .p-btn {
+      border: none; border-radius: 10px; padding: 9px 13px;
+      font-family: inherit; font-weight: 700; font-size: 12.5px;
+      cursor: pointer; transition: 0.18s;
+      display: inline-flex; align-items: center; gap: 5px;
+      text-decoration: none;
+    }
+    .p-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-rider-link { background: #1c1e24; color: #fff; }
+    .btn-rider-link:hover { background: #2f3340; }
+    .btn-enable { background: var(--partner-green); color: #fff; }
+    .btn-enable.active { background: #111827; color: #86efac; }
+    .btn-test { background: var(--partner-orange); color: #fff; }
+    .btn-test:hover { background: var(--partner-orange-dark); }
+    .btn-file { background: #eef6ff; color: var(--info-text); border: 1px solid #93c5fd; }
+    .btn-stop { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-clear { background: #f3f4f6; color: var(--ink-main); border: 1px solid #d1d5db; }
+    .btn-clear:hover { background: #e5e7eb; }
+
+    .main-mode-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch-btn {
+      flex: 1;
+      min-width: 200px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--bg-card);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: 0.18s;
+    }
+
+    .mode-switch-btn.active {
+      background: var(--ink-main);
+      color: #fff;
+      border-color: var(--ink-main);
+    }
+
+    .alert-strip {
+      background: var(--partner-orange-soft); border: 1px solid #ffd4ad; color: #7c2d12;
+      border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 600; margin-bottom: 12px;
+    }
+
+    .range-alert-banner {
+      display: none; background: var(--danger-bg); border: 1.5px solid #fca5a5; color: var(--danger-text);
+      border-radius: 12px; padding: 12px 16px; font-size: 13px; font-weight: 800; margin-bottom: 16px;
+    }
+
+    .stats-tabs-bar {
+      background: var(--bg-card); border-radius: 16px; padding: 14px 18px;
+      box-shadow: var(--shadow-card); border: 1px solid var(--line);
+      margin-bottom: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px;
+    }
+
+    .stat-tile {
+      background: #f8f9fb; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+    }
+    .stat-tile span { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+    .stat-tile strong { font-size: 18px; font-weight: 800; color: var(--ink-main); }
+    .stat-tile.new-tile strong { color: var(--warn-text); }
+    .stat-tile.prep-tile strong { color: var(--partner-orange-dark); }
+    .stat-tile.done-tile strong { color: var(--partner-green); }
+    .stat-tile.oor-tile strong { color: var(--danger-text); }
+    .stat-tile.oos-tile strong { color: #9333ea; }
+
+    .filter-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; flex-wrap: wrap; }
+
+    .tab-btn {
+      flex: 0 0 auto; background: #f4f5f7; color: var(--ink-sub);
+      border: 1px solid transparent; border-radius: 999px; padding: 7px 14px;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .tab-btn.active { background: var(--ink-main); color: #fff; }
+    .tab-btn.oor-tab.active { background: var(--danger-text); color: #fff; }
+    .tab-btn.oos-tab.active { background: #7e22ce; color: #fff; }
+
+    .orders-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(345px, 1fr)); gap: 16px;
+    }
+
+    .order-card {
+      background: var(--bg-card); border-radius: 18px; padding: 18px;
+      box-shadow: var(--shadow-card); border: 1.5px solid var(--line);
+      display: flex; flex-direction: column; gap: 12px; transition: 0.2s;
+    }
+
+    .order-card.is-new {
+      background: #fffdf9; border-color: var(--warn-border);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.16);
+    }
+
+    .order-card.is-out-of-range {
+      background: #fffafa; border-color: var(--danger-border);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.16);
+    }
+
+    .order-card.is-out-of-stock {
+      background: #faf5ff; border-color: #c084fc;
+      box-shadow: 0 6px 20px rgba(147, 51, 234, 0.14);
+    }
+
+    .stopwatch-bar {
+      background: #181a20; color: #fff; border-radius: 11px; padding: 8px 12px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700;
+    }
+    .sw-val { font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 800; color: #fbbf24; }
+    .sw-val.stopped { color: #86efac; }
+
+    .oor-flag-box {
+      background: var(--danger-bg); color: var(--danger-text); border: 1px solid #fca5a5;
+      border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 800;
+    }
+
+    .oos-flag-box {
+      background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe;
+      border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 700;
+    }
+
+    .order-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--line);
+    }
+
+    .order-id { font-weight: 800; color: var(--ink-main); font-size: 15.5px; }
+    .order-time { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+
+    .status-badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+    }
+    .badge-new { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #fcd34d; }
+    .badge-prep { background: var(--partner-orange-soft); color: var(--partner-orange-dark); border: 1px solid #fdba74; }
+    .badge-ready { background: #eafaf2; color: var(--partner-green-dark); border: 1px solid #86efac; }
+    .badge-delivery { background: var(--info-bg); color: var(--info-text); border: 1px solid #93c5fd; }
+    .badge-delivered { background: var(--done-bg); color: var(--done-text); border: 1px solid #86efac; }
+    .badge-oos { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
+
+    .customer-detail-box {
+      background: #f8f9fb; border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px;
+    }
+    .cust-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cust-label { font-weight: 700; color: var(--ink-muted); }
+    .cust-val { font-weight: 700; color: var(--ink-main); text-align: right; }
+    .cust-val.oor-val { color: var(--danger-text); font-weight: 800; }
+    .phone-link { color: var(--partner-green-dark); font-weight: 800; text-decoration: none; }
+    .phone-link:hover { text-decoration: underline; }
+
+    .rider-live-box {
+      background: var(--info-bg); border: 1px solid #bfdbfe; border-radius: 12px;
+      padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px;
+    }
+
+    .rider-assign-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #f8f9fb; border: 1px solid var(--line); border-radius: 11px; padding: 8px 11px;
+      font-size: 12.5px;
+    }
+
+    .rider-assign-select {
+      background: #fff; color: var(--ink-main); border: 1.5px solid #d1d5db;
+      border-radius: 8px; padding: 5px 9px; font-family: inherit; font-size: 12px; font-weight: 700;
+    }
+
+    .address-box {
+      font-size: 12.5px; color: var(--ink-sub); background: #f8f9fb; border: 1px solid var(--line);
+      padding: 10px 12px; border-radius: 12px; white-space: pre-line; word-break: break-word;
+    }
+    .address-box strong { display: block; font-size: 12px; color: var(--ink-main); margin-bottom: 3px; }
+    .map-open-link {
+      display: inline-flex; align-items: center; gap: 5px; margin-top: 7px;
+      font-size: 12px; font-weight: 800; color: var(--partner-orange-dark); text-decoration: none;
+    }
+
+    .share-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-copy-all {
+      width: 100%; background: #f3f4f6; color: var(--ink-main); border: 1px solid #d1d5db;
+      border-radius: 10px; padding: 8px 12px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-wa-share {
+      width: 100%; background: #25d366; color: #ffffff; border: none; border-radius: 10px;
+      padding: 8px 12px; font-family: inherit; font-size: 12.5px; font-weight: 800;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+
+    .order-items { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
+    .order-items li { display: flex; justify-content: space-between; gap: 8px; color: var(--ink-main); }
+    .bill-meta-line { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-muted); }
+
+    .rider-link-box { display: flex; gap: 8px; align-items: center; }
+    .rider-link-input {
+      flex: 1; background: #fff; color: var(--ink-main); border: 1.5px solid #d1d5db;
+      border-radius: 9px; padding: 8px 10px; font-family: inherit; font-size: 12.5px; outline: none;
+    }
+    .btn-save-link {
+      background: var(--partner-orange); color: #fff; border: none; border-radius: 9px;
+      padding: 8px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .rider-actions-sub { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .btn-wa-import {
+      background: #eafaf2; color: var(--partner-green-dark); border: 1px solid #86efac;
+      border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 11.5px; font-weight: 800;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+    }
+
+    .quick-action-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .quick-step-btn {
+      width: 100%; border: none; border-radius: 11px; padding: 10px 14px;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.15s;
+    }
+    .quick-step-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .step-accept { background: var(--partner-orange); color: #fff; }
+    .step-ready { background: var(--partner-green); color: #fff; }
+    .step-oos {
+      background: #f3e8ff; color: #7e22ce; border: 1.5px solid #c084fc;
+      border-radius: 11px; padding: 10px 12px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .step-oos:hover { background: #e9d5ff; }
+
+    .picked-lock-banner {
+      font-size: 12px; font-weight: 800; color: var(--info-text);
+      background: var(--info-bg); border: 1px solid #93c5fd;
+      padding: 9px 11px; border-radius: 10px;
+    }
+
+    .order-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; padding-top: 10px; border-top: 1px solid var(--line);
+    }
+    .total-amt { font-size: 15.5px; font-weight: 800; color: var(--ink-main); }
+
+    select.status-select {
+      background: #f8f9fb; color: var(--ink-main); border: 1.5px solid #d1d5db;
+      border-radius: 9px; padding: 7px 10px; font-family: inherit; font-size: 12.5px; font-weight: 700; outline: none;
+    }
+
+    .empty-msg {
+      background: var(--bg-card); border-radius: 16px; padding: 32px 20px; text-align: center;
+      color: var(--ink-muted); font-size: 14px; font-weight: 600; border: 1px solid var(--line);
+    }
+
+    .menu-manager-panel {
+      display: none;
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--line);
+    }
+
+    .menu-mgr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .add-item-box {
+      background: #f8f9fb;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .add-item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mgr-input, .mgr-select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .menu-mgr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-mgr-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+    }
+
+    .menu-mgr-row.item-oos {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .mgr-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .mgr-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .mgr-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rate-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f8f9fb;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .rate-box input {
+      width: 56px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink-main);
+      outline: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 4000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.28);
+      border: 1px solid var(--line);
+    }
+
+    .modal-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .modal-box p { font-size: 13px; color: var(--ink-sub); margin-bottom: 14px; }
+
+    .modal-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .modal-choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #e5e7eb;
+      background: #f9fafb;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .modal-choice-btn:hover {
+      background: var(--partner-orange-soft);
+      border-color: var(--partner-orange);
+    }
+  </style>
+</head>
+<body>
+  <div class="console-wrap">
+    <div class="partner-header">
+      <div class="partner-brand">
+        <div class="partner-badge-icon">SV</div>
+        <div>
+          <div class="partner-title-row">
+            <h1>Partner Kitchen Console</h1>
+            <span class="live-pill">● LIVE SYNC</span>
+          </div>
+          <p class="partner-sub">Shri Vaishno Sudh Soyabeen Chaap • Abohar</p>
+        </div>
+      </div>
+
+      <div class="audio-controls">
+        <a href="rider.html" class="p-btn btn-rider-link">🛵 Rider Console</a>
+        <button type="button" id="enableSoundBtn" class="p-btn btn-enable">🔔 Enable Sound Alert</button>
+        <button type="button" id="testRingBtn" class="p-btn btn-test">🔊 Test Ringtone</button>
+        <button type="button" id="pickRingFileBtn" class="p-btn btn-file">📁 Load WAV/MP3</button>
+        <input type="file" id="ringtoneFileInput" accept="audio/*" style="display:none;" />
+        <button type="button" id="stopRingBtn" class="p-btn btn-stop">⏹ Stop Ring</button>
+        <button type="button" id="clearDeliveredBtn" class="p-btn btn-clear">🗑 Clear Delivered</button>
+      </div>
+    </div>
+
+    <div class="outlet-control-card" id="outletControlCard">
+      <div class="outlet-status-left">
+        <button type="button" id="toggleShopStatusBtn" class="status-toggle-pill online">
+          <span class="toggle-dot"></span>
+          <span id="shopStatusLabel">ONLINE — Accepting Orders</span>
+        </button>
+        <div>
+          <strong style="font-size:13.5px;display:block;" id="shopScheduleSummary">Shop Timing: 4:00 PM – 10:00 PM</strong>
+          <span style="font-size:12px;color:var(--ink-muted);" id="shopScheduleSubtext">
+            4–6 PM: 0.1–5.5 km | 6–10 PM: 0.1–3.5 km • Auto-synced with index.html
+          </span>
+        </div>
+      </div>
+
+      <div class="timing-controls-row">
+        <label style="font-size:12px;font-weight:700;color:var(--ink-sub);">Open:</label>
+        <input type="time" id="shopOpenTimeInput" class="time-input-mini" value="16:00">
+        <label style="font-size:12px;font-weight:700;color:var(--ink-sub);">Close:</label>
+        <input type="time" id="shopCloseTimeInput" class="time-input-mini" value="22:00">
+        <button type="button" id="saveTimingBtn" class="p-btn btn-test">💾 Save Timing</button>
+        <button type="button" id="triggerPreOpenPromptBtn" class="p-btn btn-clear" title="Test 15-min pre-opening prompt">⏰ Readiness Alert</button>
+      </div>
+    </div>
+
+    <div class="main-mode-bar">
+      <button type="button" class="mode-switch-btn active" id="modeOrdersBtn">📦 Live Orders Console</button>
+      <button type="button" class="mode-switch-btn" id="modeMenuBtn">🍽 All Menu Manager (Rates, Photos, Add & Out of Stock)</button>
+    </div>
+
+    <div class="alert-strip" id="soundStatusText">
+      Page par pehla click/tap karte hi Sound Alert ON ho jayega. Mark Ready sirf kitchen ke liye hai aur Picked-Up sirf rider ke pick-up karne par hi update hoga.
+    </div>
+
+    <div class="range-alert-banner" id="rangeAlertBanner">
+      🚨 <span id="rangeAlertText"></span>
+    </div>
+
+    <div id="liveOrdersSection">
+      <div class="stats-tabs-bar">
+        <div class="stats-row">
+          <div class="stat-tile new-tile">
+            <span>New Orders</span>
+            <strong id="countNew">0</strong>
+          </div>
+          <div class="stat-tile prep-tile">
+            <span>Preparing / Ready</span>
+            <strong id="countPrep">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span>Picked-Up</span>
+            <strong id="countDelivery">0</strong>
+          </div>
+          <div class="stat-tile oos-tile">
+            <span>Out of Stock Req</span>
+            <strong id="countOosOrders">0</strong>
+          </div>
+          <div class="stat-tile done-tile">
+            <span>Customer Received</span>
+            <strong id="countDelivered">0</strong>
+          </div>
+          <div class="stat-tile oor-tile">
+            <span>Out of Range</span>
+            <strong id="countOutOfRange">0</strong>
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="statusFilterTabs">
+          <button type="button" class="tab-btn active" data-filter="All">All Orders</button>
+          <button type="button" class="tab-btn" data-filter="New">New</button>
+          <button type="button" class="tab-btn" data-filter="Preparing">Confirmed / Preparing</button>
+          <button type="button" class="tab-btn" data-filter="Ready">Ready</button>
+          <button type="button" class="tab-btn" data-filter="Picked-Up">Picked-Up</button>
+          <button type="button" class="tab-btn oos-tab" data-filter="Out of Stock">⚠️ Out of Stock</button>
+          <button type="button" class="tab-btn oor-tab" data-filter="OutOfRange">🚨 Out of Range</button>
+          <button type="button" class="tab-btn" data-filter="Delivered">Delivered (By Customer)</button>
+        </div>
+      </div>
+
+      <div id="ordersGrid" class="orders-grid"></div>
+      <p id="emptyOrdersMsg" class="empty-msg" style="display: none;">Is filter mein abhi koi order nahi hai.</p>
+    </div>
+
+    <div id="menuManagerSection" class="menu-manager-panel">
+      <div class="menu-mgr-top">
+        <div>
+          <h2 style="font-size:18px;font-weight:800;">All Menu Manager (Swiggy Partner Style)</h2>
+          <p style="font-size:12.5px;color:var(--ink-muted);">Rate edit, nayi item add, photo change aur har item ko Out of Stock karne par index.html par turant live save hoga.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="mgrSearchInput" class="mgr-input" style="width:230px;" placeholder="Search menu item...">
+          <button type="button" id="seedDefaultMenuBtn" class="p-btn btn-clear">↻ Sync Base Menu to Cloud</button>
+        </div>
+      </div>
+
+      <div class="add-item-box">
+        <strong style="font-size:14px;">➕ Add New Dish to Menu</strong>
+        <div class="add-item-grid">
+          <input type="text" id="newItemName" class="mgr-input" placeholder="Dish Name (e.g. Special Malai Tikka)">
+          <select id="newItemCategory" class="mgr-select">
+            <option value="Chaap">Chaap</option>
+            <option value="Paneer">Paneer</option>
+            <option value="Mushroom">Mushroom</option>
+            <option value="Momos">Momos</option>
+            <option value="Mix Platter">Mix Platter</option>
+            <option value="Noodles">Noodles</option>
+            <option value="Manchurian">Manchurian</option>
+            <option value="Spring Roll">Spring Roll</option>
+            <option value="French Fries">French Fries</option>
+            <option value="Pineapple Tikka">Pineapple Tikka</option>
+            <option value="Breads & Specials">Breads & Specials</option>
+          </select>
+          <input type="text" id="newItemFlavor" class="mgr-input" placeholder="Short description / flavor">
+          <input type="number" id="newItemHalfPrice" class="mgr-input" placeholder="Half / Base Price (₹)">
+          <input type="number" id="newItemFullPrice" class="mgr-input" placeholder="Full Price (₹ - optional)">
+          <input type="url" id="newItemImg" class="mgr-input" placeholder="Photo URL (https://...)">
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" id="addNewMenuItemBtn" class="p-btn btn-enable">✔ Add Item & Publish Live</button>
+          <button type="button" id="pickNewItemPhotoBtn" class="p-btn btn-file">📷 Choose Photo File</button>
+          <input type="file" id="newItemPhotoFile" accept="image/*" style="display:none;" />
+          <span id="newItemPhotoStatus" style="font-size:12px;color:var(--ink-muted);">Photo URL paste karein ya image file select karein.</span>
+        </div>
+      </div>
+
+      <div id="menuManagerList" class="menu-mgr-list"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="preOpenModal">
+    <div class="modal-box">
+      <span style="display:inline-block;background:#fff3e8;color:#e26a08;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px;">
+        ⏰ SHOP OPENING ALERT (15 MIN PEHLE)
+      </span>
+      <h3>Kya aap order receive karne ke liye ready hain?</h3>
+      <p id="preOpenModalDesc">Shop opening time hone wala hai. Apna status select karein — yeh seedha index.html par update ho jayega:</p>
+      <div class="modal-choice-list">
+        <button type="button" class="modal-choice-btn" id="readyNowBtn">✅ Haan, Ready Hoon (Go Online Now)</button>
+        <button type="button" class="modal-choice-btn" id="delay15Btn">⏳ 15 Minute Baad Open Karein</button>
+        <button type="button" class="modal-choice-btn" id="delay60Btn">🕐 1 Ghante Baad Open Karein</button>
+        <button type="button" class="modal-choice-btn" id="customTimeChoiceBtn">🗓 Apne Aap Time Select Karein</button>
+        <button type="button" class="modal-choice-btn" style="background:#fef2f2;border-color:#fca5a5;color:#b91c1c;" id="closedTodayBtn">
+          🚫 Aaj Restaurant Band Hai (Go Offline)
+        </button>
+      </div>
+      <div id="customPreOpenPickerRow" style="display:none;margin-top:12px;gap:8px;align-items:center;">
+        <input type="time" id="customPreOpenTimeVal" class="time-input-mini" style="flex:1;">
+        <button type="button" id="applyCustomPreOpenBtn" class="p-btn btn-test">Set Time</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="oosOrderModal">
+    <div class="modal-box">
+      <span style="display:inline-block;background:#f3e8ff;color:#7e22ce;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px;">
+        ⚠️ ITEM OUT OF STOCK REQUEST
+      </span>
+      <h3>Kaunsi item khatam ho gayi hai?</h3>
+      <p>Select karein taaki customer ke paas request jaye ki woh is item ki jagah koi aur item add karein ya is item ko order se cut kar dein:</p>
+      <div id="oosOrderItemsChecklist" class="modal-choice-list" style="margin-bottom:14px;"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="p-btn btn-clear" id="cancelOosModalBtn">Cancel</button>
+        <button type="button" class="p-btn btn-test" id="confirmOosModalBtn">Send Request to Customer ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      onSnapshot,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const KITCHEN_PIN = "5556";
+    const STORAGE_AUTH_KEY = "sv_kitchen_unlocked";
+    const RIDER_OPTIONS = ["Unassigned", "Rider 1", "Rider 2", "Rider 3"];
+
+    function ensureKitchenAccess() {
+      if (sessionStorage.getItem(STORAGE_AUTH_KEY) === "yes") return true;
+      const entered = prompt("Kitchen Console PIN daalein:");
+      if (entered === KITCHEN_PIN) {
+        sessionStorage.setItem(STORAGE_AUTH_KEY, "yes");
+        return true;
+      }
+      document.body.innerHTML = `<div style="padding:32px;font-family:sans-serif;text-align:center;">
+        <h2>Access Restricted</h2>
+        <p>Yeh page sirf kitchen staff ke liye hai.</p>
+      </div>`;
+      return false;
+    }
+
+    if (ensureKitchenAccess()) {
+      const firebaseConfig = {
+        apiKey: "AIzaSyCeVxGr5pIeEqUKAl9mF6g-nZ2Vsc_bXIQ",
+        authDomain: "shri-vaishno-sudh-soya-chaap.firebaseapp.com",
+        projectId: "shri-vaishno-sudh-soya-chaap",
+        storageBucket: "shri-vaishno-sudh-soya-chaap.firebasestorage.app",
+        messagingSenderId: "562440040885",
+        appId: "1:562440040885:web:0c43d41ac598e7ea68e9fc",
+        measurementId: "G-N0SQTPBNC2"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const SETTINGS_DOC_REF = doc(db, "storeConfig", "main");
+      const MENU_DOC_REF = doc(db, "storeConfig", "menu");
+      const RINGTONE_FILE_PATH = "./mixkit-warning-alarm-buzzer-991.wav";
+      const FALLBACK_IMG = "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80";
+
+      const FLAVOR_PHOTOS = {
+        tandoori_charred: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80",
+        malai_creamy: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80",
+        haryali_mint: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80",
+        achari_masala: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80",
+        crispy_snack: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+        chilli_veg: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80",
+        lemon_butter: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80",
+        paneer_tikka: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80",
+        cheese_chilli: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+        mushroom_roasted: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80",
+        mushroom_creamy: "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=700&q=80",
+        momos_veg: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=700&q=80",
+        momos_gravy: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80",
+        fries_classic: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80",
+        honey_chilli: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80",
+        spring_roll: "https://images.unsplash.com/photo-1606502973842-f64bc2785fe5?auto=format&fit=crop&w=700&q=80",
+        manchurian: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80",
+        noodles_veg: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=700&q=80",
+        noodles_paneer: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80",
+        platter_mix: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80",
+        gravy_kadai: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80",
+        pineapple: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80",
+        kulcha_bread: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=700&q=80"
+      };
+
+      const BASE_DEFAULT_MENU = [
+        { name: "Tandoori Chaap (Dry)", category: "Chaap", flavor: "Smoky Clay-Oven Charred", img: FLAVOR_PHOTOS.tandoori_charred, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+        { name: "Malai Chaap (Creamy)", category: "Chaap", flavor: "Rich Creamy & Mild", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Lemon Chaap", category: "Chaap", flavor: "Zesty Citrus & Pepper", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Afgani Chaap (Medium Creamy)", category: "Chaap", flavor: "Silky Cashew & Cream", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Spl. Diet Chaap", category: "Chaap", flavor: "Light Roasted & Zero-Oil", img: FLAVOR_PHOTOS.tandoori_charred, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+        { name: "Masala Creamy Spicy Chaap", category: "Chaap", flavor: "Creamy & Fiery Spices", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Masala Malai Chaap", category: "Chaap", flavor: "Spiced Malai Marinade", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Masala Stuff", category: "Chaap", flavor: "Spiced Paneer-Stuffed", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Afgani Stuff", category: "Chaap", flavor: "Creamy Stuffed Roll", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Achari Chaap", category: "Chaap", flavor: "Tangy Pickle Spices", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Haryali Chaap", category: "Chaap", flavor: "Fresh Mint & Coriander", img: FLAVOR_PHOTOS.haryali_mint, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Simple Fry", category: "Chaap", flavor: "Golden Crispy Fried", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+        { name: "Chilli Chaap (Roasted)", category: "Chaap", flavor: "Hot Roasted Chilli Glaze", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Poodina Chaap", category: "Chaap", flavor: "Cooling Pudina Herb", img: FLAVOR_PHOTOS.haryali_mint, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Irani Chaap", category: "Chaap", flavor: "Royal Saffron & Mild Spice", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 280 }] },
+        { name: "Chilli Garlic (Chaap)", category: "Chaap", flavor: "Bold Roasted Garlic & Chilli", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+        { name: "Butter Lemon (Chaap)", category: "Chaap", flavor: "Velvety Butter & Tangy Lemon", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+        { name: "KFC Chaap", category: "Chaap", flavor: "Extra Crunchy Fried Crust", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Peri Peri Masala Chaap", category: "Chaap", flavor: "Zesty Peri-Peri Seasoning", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Peshawri Chaap", category: "Chaap", flavor: "Aromatic North-West Spices", img: FLAVOR_PHOTOS.tandoori_charred, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Fried Chilli Chaap", category: "Chaap", flavor: "Crispy Tossed in Chilli Sauce", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "KFC Malai Chaap", category: "Chaap", flavor: "Crunchy Crust + Creamy Malai", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 300 }] },
+        { name: "Aaloo Finger", category: "French Fries", flavor: "Classic Salted Golden Fries", img: FLAVOR_PHOTOS.fries_classic, outOfStock: false, options: [{ label: "Half", price: 70 }, { label: "Full", price: 120 }] },
+        { name: "Masala Finger", category: "French Fries", flavor: "Chatpata Desi Masala Fries", img: FLAVOR_PHOTOS.fries_classic, outOfStock: false, options: [{ label: "Half", price: 70 }, { label: "Full", price: 120 }] },
+        { name: "Mix Finger", category: "French Fries", flavor: "Seasoned Crispy Potato Mix", img: FLAVOR_PHOTOS.fries_classic, outOfStock: false, options: [{ label: "Half", price: 70 }, { label: "Full", price: 120 }] },
+        { name: "Honey Chilly Potato", category: "French Fries", flavor: "Sweet & Spicy Sesame Glaze", img: FLAVOR_PHOTOS.honey_chilli, outOfStock: false, options: [{ label: "Half", price: 100 }, { label: "Full", price: 160 }] },
+        { name: "Peri-Peri Masala Fries", category: "French Fries", flavor: "Fiery Peri-Peri Dust", img: FLAVOR_PHOTOS.fries_classic, outOfStock: false, options: [{ label: "Half", price: 80 }, { label: "Full", price: 130 }] },
+        { name: "KFC Finger", category: "French Fries", flavor: "Crunchy Coated Potato Strips", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 100 }, { label: "Full", price: 160 }] },
+        { name: "Tandoori Paneer (Dry)", category: "Paneer", flavor: "Smoky Chargrilled Cottage Cheese", img: FLAVOR_PHOTOS.paneer_tikka, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+        { name: "Lemon Paneer", category: "Paneer", flavor: "Tangy Lemon & Herb Tikka", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Spl. Diet Paneer", category: "Paneer", flavor: "Light Grilled Protein Tikka", img: FLAVOR_PHOTOS.paneer_tikka, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+        { name: "Afgani Medium Creamy Paneer", category: "Paneer", flavor: "Soft & Creamy White Marinade", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Haryali Paneer", category: "Paneer", flavor: "Green Mint & Coriander Tikka", img: FLAVOR_PHOTOS.haryali_mint, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Achari Paneer", category: "Paneer", flavor: "Tangy Pickled Masala Tikka", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Masala Creamy Spicy Paneer", category: "Paneer", flavor: "Creamy & Spicy Red Tikka", img: FLAVOR_PHOTOS.paneer_tikka, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Malai Paneer", category: "Paneer", flavor: "Melt-in-Mouth Creamy Cubes", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Cheese Chilly", category: "Paneer", flavor: "Wok-Tossed Peppers & Chilli Sauce", img: FLAVOR_PHOTOS.cheese_chilli, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Cheese Finger", category: "Paneer", flavor: "Golden Crispy Paneer Fingers", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Chilli Roasted Paneer", category: "Paneer", flavor: "Spicy Tandoor-Roasted Paneer", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Butter Lemon Paneer", category: "Paneer", flavor: "Buttery Citrus Glaze", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+        { name: "Irani Paneer", category: "Paneer", flavor: "Rich Royal Creamy Style", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 280 }] },
+        { name: "KFC Paneer", category: "Paneer", flavor: "Crunchy Golden Crumb Paneer", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Peri Peri Masala Paneer", category: "Paneer", flavor: "Spicy Peri-Peri Paneer Tikka", img: FLAVOR_PHOTOS.paneer_tikka, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Peshawri Paneer", category: "Paneer", flavor: "Traditional Peshawri Spices", img: FLAVOR_PHOTOS.paneer_tikka, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Masala Malai Paneer", category: "Paneer", flavor: "Creamy Spiced Paneer", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Chilli Garlic Paneer", category: "Paneer", flavor: "Garlic-Infused Chilli Paneer", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+        { name: "Peshawri Mix", category: "Mix Platter", flavor: "Assorted Chaap, Paneer & Mushroom", img: FLAVOR_PHOTOS.platter_mix, outOfStock: false, options: [{ label: "Half", price: 170 }, { label: "Full", price: 250 }] },
+        { name: "Mix Malai", category: "Mix Platter", flavor: "Creamy Assorted Tikka Platter", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Mix Achari", category: "Mix Platter", flavor: "Tangy Achari Assortment", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Mix Masala", category: "Mix Platter", flavor: "Spicy Masala Trio Platter", img: FLAVOR_PHOTOS.platter_mix, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Mix Afgani (Dry)", category: "Mix Platter", flavor: "Dry Roasted Afgani Mix", img: FLAVOR_PHOTOS.platter_mix, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+        { name: "Mix Afgani", category: "Mix Platter", flavor: "Creamy Afgani Trio Platter", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Kadai Gravy Chaap", category: "Mix Platter", flavor: "Rich Tomato-Capsicum Kadai Gravy", img: FLAVOR_PHOTOS.gravy_kadai, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Kadai Gravy Paneer", category: "Mix Platter", flavor: "Paneer in Spiced Kadai Gravy", img: FLAVOR_PHOTOS.gravy_kadai, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Kadai Gravy Mushroom", category: "Mix Platter", flavor: "Mushrooms in Rich Kadai Masala", img: FLAVOR_PHOTOS.gravy_kadai, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Mix Gravy Platter", category: "Mix Platter", flavor: "Assorted Tikkas in Rich Gravy", img: FLAVOR_PHOTOS.gravy_kadai, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "KFC Mix Platter", category: "Mix Platter", flavor: "Crunchy Fried Mix Basket", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Tandoori Dry Mix", category: "Mix Platter", flavor: "Smoky Dry Tandoori Assortment", img: FLAVOR_PHOTOS.platter_mix, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+        { name: "Irani Mix", category: "Mix Platter", flavor: "Royal Irani Creamy Assortment", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 280 }] },
+        { name: "KFC Spring Roll", category: "Spring Roll", flavor: "Extra Crunchy Coated Roll", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half (1 Pc.)", price: 50 }, { label: "Full (2 Pcs.)", price: 100 }] },
+        { name: "Spring Roll", category: "Spring Roll", flavor: "Classic Crispy Veggie Roll", img: FLAVOR_PHOTOS.spring_roll, outOfStock: false, options: [{ label: "Half (2 Pcs.)", price: 70 }, { label: "Full (3 Pcs.)", price: 100 }] },
+        { name: "Malai Spring Roll", category: "Spring Roll", flavor: "Tossed in Creamy Malai Sauce", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half (1 Pc.)", price: 80 }, { label: "Full (2 Pcs.)", price: 150 }] },
+        { name: "Tandoori Spring Roll", category: "Spring Roll", flavor: "Smoky Tandoori Spiced Roll", img: FLAVOR_PHOTOS.tandoori_charred, outOfStock: false, options: [{ label: "Half (1 Pc.)", price: 50 }, { label: "Full (2 Pcs.)", price: 100 }] },
+        { name: "Manchurian Dry", category: "Manchurian", flavor: "Crispy Veg Balls in Garlic-Soy Toss", img: FLAVOR_PHOTOS.manchurian, outOfStock: false, options: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+        { name: "Gravy Manchurian", category: "Manchurian", flavor: "Rich Indo-Chinese Manchurian Gravy", img: FLAVOR_PHOTOS.manchurian, outOfStock: false, options: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+        { name: "Manchurian Noodle Gravy", category: "Manchurian", flavor: "Pure Veg Manchurian & Noodles Gravy", img: FLAVOR_PHOTOS.noodles_veg, outOfStock: false, options: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+        { name: "Mix Noodles", category: "Noodles", flavor: "Pure Veg Veggies & Paneer Wok Noodles", img: FLAVOR_PHOTOS.noodles_veg, outOfStock: false, options: [{ label: "Half", price: 80 }, { label: "Full", price: 120 }] },
+        { name: "Hakka Noodles", category: "Noodles", flavor: "Classic Veg Street Hakka Noodles", img: FLAVOR_PHOTOS.noodles_veg, outOfStock: false, options: [{ label: "Half", price: 50 }, { label: "Full", price: 80 }] },
+        { name: "Veg Noodles", category: "Noodles", flavor: "Crisp Garden Veggies & Soy Toss", img: FLAVOR_PHOTOS.noodles_veg, outOfStock: false, options: [{ label: "Half", price: 50 }, { label: "Full", price: 80 }] },
+        { name: "Paneer Noodles", category: "Noodles", flavor: "Soft Paneer Cubes & Veg Noodles", img: FLAVOR_PHOTOS.noodles_paneer, outOfStock: false, options: [{ label: "Half", price: 80 }, { label: "Full", price: 120 }] },
+        { name: "Pineapple Tikka", category: "Pineapple Tikka", flavor: "Caramelized Sweet & Smoky Pineapple", img: FLAVOR_PHOTOS.pineapple, outOfStock: false, options: [{ label: "Dry", price: 100 }, { label: "Creamy", price: 120 }] },
+        { name: "Special Diet Tikka (Chaap Paneer Mushroom)", category: "Breads & Specials", flavor: "Healthy Trio Roasted Platter", img: FLAVOR_PHOTOS.platter_mix, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Butter Kulcha Bread", category: "Breads & Specials", flavor: "Soft Tandoori Kulcha with Butter", img: FLAVOR_PHOTOS.kulcha_bread, outOfStock: false, options: [{ label: "Per Piece", price: 15 }] },
+        { name: "Tandoori Mushroom (Dry)", category: "Mushroom", flavor: "Chargrilled Button Mushrooms", img: FLAVOR_PHOTOS.mushroom_roasted, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+        { name: "Masala Creamy Spicy Mushroom", category: "Mushroom", flavor: "Spicy & Creamy Masala Coat", img: FLAVOR_PHOTOS.mushroom_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Malai Mushroom (Light Creamy)", category: "Mushroom", flavor: "Delicate Creamy Herb Glaze", img: FLAVOR_PHOTOS.mushroom_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Lemon Mushroom", category: "Mushroom", flavor: "Zesty Lemon & Black Pepper", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Spl. Diet Mushroom", category: "Mushroom", flavor: "Lightly Spiced Oil-Free Roast", img: FLAVOR_PHOTOS.mushroom_roasted, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+        { name: "Afgani Mushroom Medium Masala", category: "Mushroom", flavor: "Creamy Mild Afgani Spices", img: FLAVOR_PHOTOS.mushroom_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Chilli Mushroom (Roasted)", category: "Mushroom", flavor: "Fiery Tandoor-Roasted Chilli", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Achari Mushroom", category: "Mushroom", flavor: "Tangy Pickle-Spiced Mushrooms", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Haryali Mushroom", category: "Mushroom", flavor: "Fresh Green Mint Marinade", img: FLAVOR_PHOTOS.haryali_mint, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Chilli Garlic (Mushroom)", category: "Mushroom", flavor: "Savory Garlic & Red Chilli", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+        { name: "Butter Lemon (Mushroom)", category: "Mushroom", flavor: "Golden Butter & Fresh Lemon", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+        { name: "KFC Mushroom", category: "Mushroom", flavor: "Crispy Crunchy Fried Mushrooms", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Duplex Mushroom", category: "Mushroom", flavor: "Stuffed Cheese & Masala Duplex", img: FLAVOR_PHOTOS.mushroom_roasted, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 300 }] },
+        { name: "Irani Mushroom", category: "Mushroom", flavor: "Royal Creamy Irani Style", img: FLAVOR_PHOTOS.mushroom_creamy, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 280 }] },
+        { name: "Peri Peri Masala Mushroom", category: "Mushroom", flavor: "Zesty Peri-Peri Spiced Roast", img: FLAVOR_PHOTOS.mushroom_roasted, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Peshawri Mushroom", category: "Mushroom", flavor: "Aromatic Peshawri Spice Blend", img: FLAVOR_PHOTOS.mushroom_roasted, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Cheese Chilli Mushroom (Fry)", category: "Mushroom", flavor: "Crispy Mushroom & Cheese Chilli Toss", img: FLAVOR_PHOTOS.cheese_chilli, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+        { name: "Tandoori Momos", category: "Momos", flavor: "Smoky Charred Veg Dumplings + Chutney", img: FLAVOR_PHOTOS.momos_veg, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 60 }, { label: "Full (10 Pcs.)", price: 100 }] },
+        { name: "Fry Momos", category: "Momos", flavor: "Golden Crispy Fried Veg Dumplings", img: FLAVOR_PHOTOS.momos_veg, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 50 }, { label: "Full (10 Pcs.)", price: 80 }] },
+        { name: "Gravy Momos Kadhai", category: "Momos", flavor: "Veg Momos in Rich Kadhai Gravy", img: FLAVOR_PHOTOS.momos_gravy, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 100 }, { label: "Full (10 Pcs.)", price: 160 }] },
+        { name: "Tandoori Malai Momos", category: "Momos", flavor: "Creamy Malai & Tandoori Veg Momos", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 100 }, { label: "Full (10 Pcs.)", price: 160 }] },
+        { name: "KFC Momos", category: "Momos", flavor: "Extra Crunchy Kurkure-Style Veg Momos", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 60 }, { label: "Full (10 Pcs.)", price: 100 }] },
+        { name: "Masala Momos", category: "Momos", flavor: "Tossed in Spicy Chatpata Veg Masala", img: FLAVOR_PHOTOS.momos_gravy, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 100 }, { label: "Full (10 Pcs.)", price: 160 }] }
+      ];
+
+      let storeConfig = {
+        isOnline: true,
+        openTime: "16:00",
+        closeTime: "22:00",
+        closedToday: false,
+        statusNote: ""
+      };
+
+      let managedMenuItems = [...BASE_DEFAULT_MENU];
+      let latestDocs = [];
+      let activeStatusFilter = "All";
+      let soundEnabled = false;
+      let ringIntervalId = null;
+      let preOpenPromptShownForDate = "";
+      let activeOosOrderId = null;
+
+      const ordersGrid = document.getElementById("ordersGrid");
+      const emptyOrdersMsg = document.getElementById("emptyOrdersMsg");
+      const enableSoundBtn = document.getElementById("enableSoundBtn");
+      const testRingBtn = document.getElementById("testRingBtn");
+      const pickRingFileBtn = document.getElementById("pickRingFileBtn");
+      const ringtoneFileInput = document.getElementById("ringtoneFileInput");
+      const stopRingBtn = document.getElementById("stopRingBtn");
+      const clearDeliveredBtn = document.getElementById("clearDeliveredBtn");
+      const soundStatusText = document.getElementById("soundStatusText");
+      const rangeAlertBanner = document.getElementById("rangeAlertBanner");
+      const rangeAlertText = document.getElementById("rangeAlertText");
+
+      const alertAudio = new Audio(RINGTONE_FILE_PATH);
+      alertAudio.preload = "auto";
+      let loadedFileName = "mixkit-warning-alarm-buzzer-991.wav";
+      let activeObjectUrl = null;
+      let manualMuteByUser = false;
+
+      function formatTime12h(hhmm) {
+        const [hStr, mStr] = String(hhmm || "16:00").split(":");
+        let h = parseInt(hStr, 10);
+        const m = parseInt(mStr, 10) || 0;
+        if (isNaN(h)) return hhmm;
+        const suffix = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+        return `${h}:${String(m).padStart(2, "0")} ${suffix}`;
+      }
+
+      function addMinutesToHHMM(hhmm, minsToAdd) {
+        const [hStr, mStr] = String(hhmm || "16:00").split(":");
+        const total = (parseInt(hStr, 10) || 16) * 60 + (parseInt(mStr, 10) || 0) + minsToAdd;
+        const clamped = Math.max(0, Math.min(23 * 60 + 59, total));
+        const nh = Math.floor(clamped / 60);
+        const nm = clamped % 60;
+        return `${String(nh).padStart(2, "0")}:${String(nm).padStart(2, "0")}`;
+      }
+
+      function isPickedUpStatus(status) {
+        return status === "Picked-Up" || status === "Out for Delivery";
+      }
+
+      function getStopwatchInfo(createdAt, status) {
+        const stopped = status === "Ready" || isPickedUpStatus(status) || status === "Delivered";
+        if (!createdAt || typeof createdAt.toDate !== "function") {
+          return { text: stopped ? "Stopped (12:00)" : "12:00", stopped };
+        }
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - createdAt.toDate().getTime()) / 1000));
+        const remSec = Math.max(0, 12 * 60 - elapsedSec);
+        const mm = String(Math.floor(remSec / 60)).padStart(2, "0");
+        const ss = String(remSec % 60).padStart(2, "0");
+        return {
+          text: stopped ? `Stopped (${mm}:${ss})` : `${mm}:${ss}`,
+          stopped
+        };
+      }
+
+      async function saveStoreConfigToCloud(partial) {
+        storeConfig = { ...storeConfig, ...partial };
+        syncOutletControlUI();
+        try {
+          await setDoc(SETTINGS_DOC_REF, {
+            ...storeConfig,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        } catch (err) {
+          console.error("Store config save error:", err);
+          alert("Settings save karne mein error aaya. Firestore rules check karein.");
+        }
+      }
+
+      function syncOutletControlUI() {
+        const card = document.getElementById("outletControlCard");
+        const btn = document.getElementById("toggleShopStatusBtn");
+        const label = document.getElementById("shopStatusLabel");
+        const summary = document.getElementById("shopScheduleSummary");
+        const subtext = document.getElementById("shopScheduleSubtext");
+
+        document.getElementById("shopOpenTimeInput").value = storeConfig.openTime || "16:00";
+        document.getElementById("shopCloseTimeInput").value = storeConfig.closeTime || "22:00";
+
+        const isOnlineEffective = Boolean(storeConfig.isOnline) && !Boolean(storeConfig.closedToday);
+        card.classList.toggle("is-offline", !isOnlineEffective);
+        btn.classList.toggle("online", isOnlineEffective);
+        btn.classList.toggle("offline", !isOnlineEffective);
+
+        if (isOnlineEffective) {
+          label.textContent = "ONLINE — Accepting Orders";
+        } else if (storeConfig.closedToday) {
+          label.textContent = "OFFLINE — Aaj Restaurant Band Hai";
+        } else {
+          label.textContent = "OFFLINE — Manually Paused";
+        }
+
+        summary.textContent = `Shop Timing: ${formatTime12h(storeConfig.openTime)} – ${formatTime12h(storeConfig.closeTime)}`;
+        subtext.textContent = storeConfig.statusNote
+          ? `${storeConfig.statusNote} • Auto-synced with index.html`
+          : "4–6 PM: 0.1–5.5 km | 6–10 PM: 0.1–3.5 km • Auto-synced with index.html";
+      }
+
+      document.getElementById("toggleShopStatusBtn").addEventListener("click", async () => {
+        const nextOnline = !(Boolean(storeConfig.isOnline) && !Boolean(storeConfig.closedToday));
+        await saveStoreConfigToCloud({
+          isOnline: nextOnline,
+          closedToday: nextOnline ? false : storeConfig.closedToday,
+          statusNote: nextOnline ? "Kitchen Online & Accepting Orders" : "Shop Manually Offline"
+        });
+      });
+
+      document.getElementById("saveTimingBtn").addEventListener("click", async () => {
+        const openVal = document.getElementById("shopOpenTimeInput").value || "16:00";
+        const closeVal = document.getElementById("shopCloseTimeInput").value || "22:00";
+        await saveStoreConfigToCloud({
+          openTime: openVal,
+          closeTime: closeVal,
+          closedToday: false,
+          statusNote: `Updated Timing: ${formatTime12h(openVal)} – ${formatTime12h(closeVal)}`
+        });
+        alert(`Timing save ho gayi (${formatTime12h(openVal)} – ${formatTime12h(closeVal)}) aur index.html par update ho gayi!`);
+      });
+
+      function openPreOpenModal() {
+        document.getElementById("preOpenModalDesc").textContent =
+          `Scheduled Open Time: ${formatTime12h(storeConfig.openTime)}. Kya aap order receive karne ke liye ready hain?`;
+        document.getElementById("customPreOpenPickerRow").style.display = "none";
+        document.getElementById("preOpenModal").classList.add("open");
+      }
+
+      function closePreOpenModal() {
+        document.getElementById("preOpenModal").classList.remove("open");
+      }
+
+      document.getElementById("triggerPreOpenPromptBtn").addEventListener("click", () => {
+        playSingleAlertCycle(true);
+        openPreOpenModal();
+      });
+
+      document.getElementById("readyNowBtn").addEventListener("click", async () => {
+        await saveStoreConfigToCloud({
+          isOnline: true,
+          closedToday: false,
+          statusNote: "Ready & Online for Orders"
+        });
+        closePreOpenModal();
+      });
+
+      document.getElementById("delay15Btn").addEventListener("click", async () => {
+        const nextOpen = addMinutesToHHMM(storeConfig.openTime || "16:00", 15);
+        await saveStoreConfigToCloud({
+          isOnline: true,
+          closedToday: false,
+          openTime: nextOpen,
+          statusNote: `Opens 15 mins later at ${formatTime12h(nextOpen)}`
+        });
+        closePreOpenModal();
+      });
+
+      document.getElementById("delay60Btn").addEventListener("click", async () => {
+        const nextOpen = addMinutesToHHMM(storeConfig.openTime || "16:00", 60);
+        await saveStoreConfigToCloud({
+          isOnline: true,
+          closedToday: false,
+          openTime: nextOpen,
+          statusNote: `Opens 1 hour later at ${formatTime12h(nextOpen)}`
+        });
+        closePreOpenModal();
+      });
+
+      document.getElementById("customTimeChoiceBtn").addEventListener("click", () => {
+        const row = document.getElementById("customPreOpenPickerRow");
+        row.style.display = "flex";
+        document.getElementById("customPreOpenTimeVal").value = storeConfig.openTime || "16:30";
+      });
+
+      document.getElementById("applyCustomPreOpenBtn").addEventListener("click", async () => {
+        const customTime = document.getElementById("customPreOpenTimeVal").value;
+        if (!customTime) return;
+        await saveStoreConfigToCloud({
+          isOnline: true,
+          closedToday: false,
+          openTime: customTime,
+          statusNote: `Opening time set to ${formatTime12h(customTime)}`
+        });
+        closePreOpenModal();
+      });
+
+      document.getElementById("closedTodayBtn").addEventListener("click", async () => {
+        await saveStoreConfigToCloud({
+          isOnline: false,
+          closedToday: true,
+          statusNote: "Aaj Restaurant Band Hai (Closed Today)"
+        });
+        closePreOpenModal();
+      });
+
+      function checkPreOpeningWindow() {
+        const now = new Date();
+        const todayStr = now.toISOString().slice(0, 10);
+        if (preOpenPromptShownForDate === todayStr) return;
+
+        const [hStr, mStr] = String(storeConfig.openTime || "16:00").split(":");
+        const openMins = (parseInt(hStr, 10) || 16) * 60 + (parseInt(mStr, 10) || 0);
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+
+        if (nowMins >= openMins - 15 && nowMins < openMins) {
+          preOpenPromptShownForDate = todayStr;
+          playSingleAlertCycle(true);
+          openPreOpenModal();
+        }
+      }
+      setInterval(checkPreOpeningWindow, 20000);
+
+      const modeOrdersBtn = document.getElementById("modeOrdersBtn");
+      const modeMenuBtn = document.getElementById("modeMenuBtn");
+      const liveOrdersSection = document.getElementById("liveOrdersSection");
+      const menuManagerSection = document.getElementById("menuManagerSection");
+
+      modeOrdersBtn.addEventListener("click", () => {
+        modeOrdersBtn.classList.add("active");
+        modeMenuBtn.classList.remove("active");
+        liveOrdersSection.style.display = "block";
+        menuManagerSection.style.display = "none";
+      });
+
+      modeMenuBtn.addEventListener("click", () => {
+        modeMenuBtn.classList.add("active");
+        modeOrdersBtn.classList.remove("active");
+        liveOrdersSection.style.display = "none";
+        menuManagerSection.style.display = "block";
+        if (!Array.isArray(managedMenuItems) || !managedMenuItems.length) {
+          managedMenuItems = [...BASE_DEFAULT_MENU];
+        }
+        renderMenuManagerList();
+      });
+
+      alertAudio.addEventListener("error", () => {
+        soundStatusText.textContent =
+          "File './mixkit-warning-alarm-buzzer-991.wav' folder mein nahi mili. '📁 Load WAV/MP3' daba kar file choose karein.";
+      });
+
+      pickRingFileBtn.addEventListener("click", () => ringtoneFileInput.click());
+      ringtoneFileInput.addEventListener("change", () => {
+        const file = ringtoneFileInput.files && ringtoneFileInput.files[0];
+        if (!file) return;
+        if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
+        activeObjectUrl = URL.createObjectURL(file);
+        loadedFileName = file.name;
+        alertAudio.src = activeObjectUrl;
+        alertAudio.load();
+        manualMuteByUser = false;
+        soundEnabled = true;
+        enableSoundBtn.textContent = "🔔 Sound Alert ON";
+        enableSoundBtn.classList.add("active");
+        playSingleAlertCycle();
+      });
+
+      function playSingleAlertCycle(force = false) {
+        if (!force && (!soundEnabled || manualMuteByUser)) return;
+        try {
+          alertAudio.currentTime = 0;
+          const p = alertAudio.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        } catch (_) {}
+      }
+
+      function startContinuousRing() {
+        if (!soundEnabled || manualMuteByUser || ringIntervalId !== null) return;
+        playSingleAlertCycle();
+        ringIntervalId = setInterval(() => playSingleAlertCycle(), 1700);
+      }
+
+      function stopContinuousRing() {
+        if (ringIntervalId !== null) {
+          clearInterval(ringIntervalId);
+          ringIntervalId = null;
+        }
+        try {
+          alertAudio.pause();
+          alertAudio.currentTime = 0;
+        } catch (_) {}
+      }
+
+      function syncRingWithPendingOrders(docs) {
+        const hasNewOrder = docs.some(d => (d.data().status || "New") === "New");
+        if (hasNewOrder && soundEnabled && !manualMuteByUser) {
+          startContinuousRing();
+        } else if (!hasNewOrder) {
+          manualMuteByUser = false;
+          stopContinuousRing();
+        }
+      }
+
+      document.addEventListener("pointerdown", () => {
+        if (manualMuteByUser) return;
+        if (!soundEnabled) {
+          soundEnabled = true;
+          enableSoundBtn.textContent = "🔔 Sound Alert ON";
+          enableSoundBtn.classList.add("active");
+        }
+        syncRingWithPendingOrders(latestDocs);
+      }, { once: true, passive: true });
+
+      enableSoundBtn.addEventListener("click", () => {
+        manualMuteByUser = false;
+        soundEnabled = true;
+        enableSoundBtn.textContent = "🔔 Sound Alert ON";
+        enableSoundBtn.classList.add("active");
+        syncRingWithPendingOrders(latestDocs);
+      });
+
+      testRingBtn.addEventListener("click", () => {
+        manualMuteByUser = false;
+        soundEnabled = true;
+        enableSoundBtn.textContent = "🔔 Sound Alert ON";
+        enableSoundBtn.classList.add("active");
+        playSingleAlertCycle();
+      });
+
+      stopRingBtn.addEventListener("click", () => {
+        manualMuteByUser = true;
+        stopContinuousRing();
+      });
+
+      clearDeliveredBtn.addEventListener("click", async () => {
+        const deliveredDocs = latestDocs.filter(d => (d.data().status || "New") === "Delivered");
+        if (!deliveredDocs.length) {
+          alert("Koi Delivered order clear karne ke liye nahi hai.");
+          return;
+        }
+        if (!confirm(`${deliveredDocs.length} Delivered order(s) delete karein?`)) return;
+        clearDeliveredBtn.disabled = true;
+        try {
+          await Promise.all(deliveredDocs.map(d => deleteDoc(doc(db, "orders", d.id))));
+        } finally {
+          clearDeliveredBtn.disabled = false;
+        }
+      });
+
+      document.querySelectorAll("#statusFilterTabs .tab-btn").forEach(tab => {
+        tab.addEventListener("click", () => {
+          activeStatusFilter = tab.dataset.filter;
+          document.querySelectorAll("#statusFilterTabs .tab-btn").forEach(b => b.classList.remove("active"));
+          tab.classList.add("active");
+          renderOrders(latestDocs);
+        });
+      });
+
+      function getOrderRangeCheck(data) {
+        const dist = Number(data.distanceKm);
+        const slot = String(data.deliverySlot || "");
+        if (isNaN(dist) || dist <= 0) {
+          return { outOfRange: true, maxAllowed: 3.5, reason: "Missing / invalid distance" };
+        }
+        let maxAllowed = 3.5;
+        if (slot.includes("4:00 PM") || slot.includes("5.5")) {
+          maxAllowed = 5.5;
+        } else if (slot.includes("6:00 PM") || slot.includes("3.5")) {
+          maxAllowed = 3.5;
+        } else if (data.createdAt && typeof data.createdAt.toDate === "function") {
+          const d = data.createdAt.toDate();
+          const mins = d.getHours() * 60 + d.getMinutes();
+          if (mins >= 16 * 60 && mins < 18 * 60) maxAllowed = 5.5;
+        }
+        if (dist < 0.1) return { outOfRange: true, maxAllowed, reason: `Below min 0.1 km (${dist} km)` };
+        if (dist > maxAllowed) return { outOfRange: true, maxAllowed, reason: `Exceeds ${maxAllowed} km limit (${dist} km)` };
+        return { outOfRange: false, maxAllowed, reason: `Within 0.1–${maxAllowed} km` };
+      }
+
+      function updateSummaryCounts(docs) {
+        let cNew = 0, cPrep = 0, cDeliv = 0, cDone = 0, cOos = 0, cOutOfRange = 0;
+        const flaggedOrders = [];
+
+        docs.forEach(d => {
+          const data = d.data();
+          const st = data.status || "New";
+          if (st === "New") cNew++;
+          else if (st === "Preparing" || st === "Ready") cPrep++;
+          else if (isPickedUpStatus(st)) cDeliv++;
+          else if (st === "Out of Stock") cOos++;
+          else if (st === "Delivered") cDone++;
+
+          const rangeCheck = getOrderRangeCheck(data);
+          if (rangeCheck.outOfRange) {
+            cOutOfRange++;
+            flaggedOrders.push(`#${d.id.slice(-6).toUpperCase()} (${rangeCheck.reason})`);
+          }
+        });
+
+        document.getElementById("countNew").textContent = cNew;
+        document.getElementById("countPrep").textContent = cPrep;
+        document.getElementById("countDelivery").textContent = cDeliv;
+        document.getElementById("countOosOrders").textContent = cOos;
+        document.getElementById("countDelivered").textContent = cDone;
+        document.getElementById("countOutOfRange").textContent = cOutOfRange;
+
+        if (cOutOfRange > 0) {
+          rangeAlertBanner.style.display = "block";
+          rangeAlertText.textContent =
+            `${cOutOfRange} order(s) allowed delivery radius (3.5 km / 5.5 km) se bahar hain: ${flaggedOrders.join(", ")}`;
+        } else {
+          rangeAlertBanner.style.display = "none";
+          rangeAlertText.textContent = "";
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getSafeUrl(urlStr) {
+        const cleaned = String(urlStr || "").trim();
+        if (!cleaned) return "";
+        const withProtocol = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+        try {
+          const parsed = new URL(withProtocol);
+          return (parsed.protocol === "http:" || parsed.protocol === "https:") ? parsed.href : "";
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function extractMapLink(data) {
+        if (data.gpsMapLink) return getSafeUrl(data.gpsMapLink);
+        const addrText = String(data.customerAddress || "");
+        const match = addrText.match(/https?:\/\/[^\s]+/i);
+        return match ? getSafeUrl(match[0]) : "";
+      }
+
+      function buildOrderShareText(docId, data) {
+        const shortId = docId.slice(-6).toUpperCase();
+        const mapUrl = extractMapLink(data);
+        const itemsText = Array.isArray(data.items)
+          ? data.items.map(it => `- ${it.name} x ${Number(it.qty) || 1} (₹${(Number(it.price) || 0) * (Number(it.qty) || 1)})`).join("\n")
+          : "";
+        return [
+          `Order #${shortId}`,
+          data.assignedRider && data.assignedRider !== "Unassigned" ? `Rider: ${data.assignedRider}` : "",
+          `Customer: ${data.customerName || "Customer"}`,
+          `Phone: ${data.customerPhone || "Not provided"}`,
+          `Address: ${data.customerAddress || "No address"}`,
+          mapUrl ? `Map Link: ${mapUrl}` : "",
+          Number(data.distanceKm) > 0 ? `Distance: ${data.distanceKm} km` : "",
+          `Items:\n${itemsText}`,
+          `Total: ₹${Number(data.totalAmount) || 0}`
+        ].filter(Boolean).join("\n");
+      }
+
+      function formatOrderTime(createdAt) {
+        if (!createdAt || typeof createdAt.toDate !== "function") return "Just now";
+        try {
+          return createdAt.toDate().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        } catch (_) {
+          return "Just now";
+        }
+      }
+
+      function getBadgeInfo(status) {
+        if (status === "New") return { cls: "badge-new", text: "NEW ORDER" };
+        if (status === "Preparing") return { cls: "badge-prep", text: "PREPARING" };
+        if (status === "Ready") return { cls: "badge-ready", text: "READY" };
+        if (isPickedUpStatus(status)) return { cls: "badge-delivery", text: "PICKED-UP" };
+        if (status === "Out of Stock") return { cls: "badge-oos", text: "OUT OF STOCK REQ" };
+        return { cls: "badge-delivered", text: "DELIVERED (BY CUSTOMER)" };
+      }
+
+      function getAdminActionControls(orderId, status) {
+        if (status === "Delivered") {
+          return `<div style="font-size:12px;font-weight:800;color:var(--done-text);background:var(--done-bg);padding:8px 12px;border-radius:10px;">
+            ✔ Customer ne Order Received confirm kar diya hai
+          </div>`;
+        }
+
+        if (isPickedUpStatus(status)) {
+          return `<div class="picked-lock-banner">
+            🔒 Picked-Up status rider ke pick-up karne par hi update hua hai (Kitchen ke liye locked)
+          </div>`;
+        }
+
+        let primaryBtn = "";
+        if (status === "New") {
+          primaryBtn = `<button type="button" class="quick-step-btn step-accept" data-quick-id="${escapeHtml(orderId)}" data-next-status="Preparing">✓ Confirm & Start Preparing</button>`;
+        } else if (status === "Preparing" || status === "Out of Stock") {
+          primaryBtn = `<button type="button" class="quick-step-btn step-ready" data-quick-id="${escapeHtml(orderId)}" data-next-status="Ready">✔ Mark Ready</button>`;
+        } else if (status === "Ready") {
+          primaryBtn = `<button type="button" class="quick-step-btn step-ready" disabled>✔ Order Ready (Waiting for Rider Pick-Up)</button>`;
+        }
+
+        return `
+          <div class="quick-action-grid">
+            ${primaryBtn}
+            <button type="button" class="step-oos" data-oos-trigger="${escapeHtml(orderId)}">⚠️ Out of Stock</button>
+          </div>
+        `;
+      }
+
+      async function setOrderStatus(orderId, nextStatus, extraPayload = {}) {
+        // Picked-Up aur Delivered kitchen se manually set nahi honge
+        if (nextStatus === "Delivered" || nextStatus === "Picked-Up" || nextStatus === "Out for Delivery") return;
+        const payload = {
+          status: nextStatus,
+          ...extraPayload
+        };
+        if (nextStatus === "Ready") {
+          payload.readyAt = serverTimestamp();
+        }
+        try {
+          await updateDoc(doc(db, "orders", orderId), payload);
+          if (nextStatus !== "New") {
+            stopContinuousRing();
+          }
+        } catch (err) {
+          console.error("Status update error:", err);
+        }
+      }
+
+      function openOosOrderModal(orderId) {
+        const snap = latestDocs.find(d => d.id === orderId);
+        if (!snap) return;
+        const data = snap.data();
+        const items = Array.isArray(data.items) ? data.items : [];
+        activeOosOrderId = orderId;
+
+        const listEl = document.getElementById("oosOrderItemsChecklist");
+        listEl.innerHTML = items.map((it) => `
+          <label class="modal-choice-btn" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+            <input type="checkbox" class="oos-item-checkbox" value="${escapeHtml(it.name)}" ${items.length === 1 ? "checked" : ""}>
+            <span>${escapeHtml(it.name)} × ${Number(it.qty) || 1} (₹${(Number(it.price) || 0) * (Number(it.qty) || 1)})</span>
+          </label>
+        `).join("");
+
+        document.getElementById("oosOrderModal").classList.add("open");
+      }
+
+      document.getElementById("cancelOosModalBtn").addEventListener("click", () => {
+        activeOosOrderId = null;
+        document.getElementById("oosOrderModal").classList.remove("open");
+      });
+
+      document.getElementById("confirmOosModalBtn").addEventListener("click", async () => {
+        if (!activeOosOrderId) return;
+        const checked = [...document.querySelectorAll(".oos-item-checkbox:checked")].map(cb => cb.value);
+        if (!checked.length) {
+          alert("Kam se kam ek item select karein jo out of stock hai.");
+          return;
+        }
+        const itemNamesText = checked.join(", ");
+        const customerMsg = `Aapne jo order kiya hai usme "${itemNamesText}" restaurant par khatam ho gayi hai. Please iski jagah koi aur item order karke order update kar lein ya order mein se is item ko cut kar dein.`;
+
+        await setOrderStatus(activeOosOrderId, "Out of Stock", {
+          outOfStockItems: checked,
+          outOfStockMessage: customerMsg,
+          outOfStockRequestedAt: serverTimestamp()
+        });
+
+        activeOosOrderId = null;
+        document.getElementById("oosOrderModal").classList.remove("open");
+      });
+
+      function renderOrders(docs) {
+        updateSummaryCounts(docs);
+
+        const visibleDocs = docs.filter(d => {
+          const data = d.data();
+          const status = data.status || "New";
+          const rangeCheck = getOrderRangeCheck(data);
+
+          if (activeStatusFilter === "All") return true;
+          if (activeStatusFilter === "OutOfRange") return rangeCheck.outOfRange;
+          if (activeStatusFilter === "Picked-Up") return isPickedUpStatus(status);
+          return status === activeStatusFilter;
+        });
+
+        if (!visibleDocs.length) {
+          ordersGrid.innerHTML = "";
+          emptyOrdersMsg.style.display = "block";
+          return;
+        }
+
+        emptyOrdersMsg.style.display = "none";
+
+        ordersGrid.innerHTML = visibleDocs.map(snap => {
+          const data = snap.data();
+          const status = data.status || "New";
+          const pickedUp = isPickedUpStatus(status);
+          const isNew = status === "New";
+          const isOos = status === "Out of Stock";
+          const rangeCheck = getOrderRangeCheck(data);
+          const isOutOfRange = rangeCheck.outOfRange;
+          const shortId = snap.id.slice(-6).toUpperCase();
+          const sw = getStopwatchInfo(data.createdAt, status);
+          const items = Array.isArray(data.items) ? data.items : [];
+          const riderLink = data.riderMapLink || "";
+          const assignedRider = data.assignedRider || "Unassigned";
+          const riderAccepted = Boolean(data.riderAccepted);
+          const badge = getBadgeInfo(status);
+          const custName = data.customerName || "Customer";
+          const rawPhone = String(data.customerPhone || "").trim();
+          const cleanPhone = rawPhone.replace(/\D/g, "");
+          const distKm = Number(data.distanceKm) || 0;
+          const subtotal = Number(data.subtotal) || 0;
+          const delivFee = Number(data.deliveryCharge) || 0;
+          const mapUrl = extractMapLink(data);
+          const riderLiveUrl = getSafeUrl(data.riderMapLink);
+          const orderTime = formatOrderTime(data.createdAt);
+          const waShareUrl = `https://wa.me/?text=${encodeURIComponent(buildOrderShareText(snap.id, data))}`;
+
+          const itemsHtml = items.map(it => {
+            const lineTotal = (Number(it.price) || 0) * (Number(it.qty) || 1);
+            return `<li><span>${escapeHtml(it.name)} × ${Number(it.qty) || 1}</span><strong>₹${lineTotal}</strong></li>`;
+          }).join("");
+
+          const riderOptionsHtml = RIDER_OPTIONS.map(r =>
+            `<option value="${escapeHtml(r)}" ${assignedRider === r ? "selected" : ""}>${escapeHtml(r)}</option>`
+          ).join("");
+
+          return `
+            <article class="order-card ${isNew ? "is-new" : ""} ${isOutOfRange ? "is-out-of-range" : ""} ${isOos ? "is-out-of-stock" : ""}">
+              <div class="order-head">
+                <div>
+                  <div class="order-id">Order #${escapeHtml(shortId)}</div>
+                  <div class="order-time">🕒 ${escapeHtml(orderTime)} • ID: ${escapeHtml(snap.id)}</div>
+                </div>
+                <span class="status-badge ${badge.cls}">${escapeHtml(badge.text)}</span>
+              </div>
+
+              <div class="stopwatch-bar">
+                <span>⏱ Prep Stopwatch (12 Min)</span>
+                <span class="sw-val ${sw.stopped ? "stopped" : ""}">${escapeHtml(sw.text)}</span>
+              </div>
+
+              ${isOutOfRange ? `<div class="oor-flag-box">🚨 OUT OF RANGE: ${escapeHtml(rangeCheck.reason)}</div>` : ""}
+              ${isOos && data.outOfStockMessage ? `<div class="oos-flag-box">⚠️ Customer ko request bheji gayi hai: ${escapeHtml(data.outOfStockMessage)}</div>` : ""}
+
+              <div class="customer-detail-box">
+                <div class="cust-row">
+                  <span class="cust-label">👤 Customer Name</span>
+                  <span class="cust-val">${escapeHtml(custName)}</span>
+                </div>
+                <div class="cust-row">
+                  <span class="cust-label">📞 Mobile Number</span>
+                  <span class="cust-val">
+                    ${cleanPhone
+                      ? `<a class="phone-link" href="tel:${escapeHtml(cleanPhone)}">${escapeHtml(rawPhone)}</a>`
+                      : `<span style="color:var(--ink-muted);">Not provided</span>`}
+                  </span>
+                </div>
+                <div class="cust-row">
+                  <span class="cust-label">🛵 Distance</span>
+                  <span class="cust-val ${isOutOfRange ? "oor-val" : ""}">${distKm > 0 ? `${escapeHtml(distKm)} km` : "Standard"}</span>
+                </div>
+              </div>
+
+              <div class="rider-assign-row">
+                <span style="font-weight:700;color:var(--ink-muted);">🛵 Send to Rider</span>
+                <select class="rider-assign-select" data-assign-rider="${escapeHtml(snap.id)}" ${status === "Delivered" ? "disabled" : ""}>
+                  ${riderOptionsHtml}
+                </select>
+              </div>
+
+              ${riderAccepted ? `
+                <div class="rider-live-box">
+                  <div class="cust-row">
+                    <span class="cust-label">✅ Accepted Rider</span>
+                    <span class="cust-val">${escapeHtml(data.riderName || assignedRider)}</span>
+                  </div>
+                  <div class="cust-row">
+                    <span class="cust-label">📞 Rider Contact</span>
+                    <span class="cust-val">${escapeHtml(data.riderPhone || "-")}</span>
+                  </div>
+                  <div class="cust-row">
+                    <span class="cust-label">🏪 Restaurant ETA</span>
+                    <span class="cust-val">${escapeHtml(data.riderEtaToShopMins ?? "--")} min</span>
+                  </div>
+                  <div class="cust-row">
+                    <span class="cust-label">📡 Live Location</span>
+                    <span class="cust-val">
+                      ${riderLiveUrl
+                        ? `<a class="phone-link" href="${escapeHtml(riderLiveUrl)}" target="_blank" rel="noopener noreferrer">Open Live GPS ➔</a>`
+                        : (data.riderCoords ? `${escapeHtml(data.riderCoords.lat)}, ${escapeHtml(data.riderCoords.lng)}` : "Syncing...")}
+                    </span>
+                  </div>
+                </div>
+              ` : assignedRider !== "Unassigned" ? `
+                <div style="font-size:12px;font-weight:700;color:var(--warn-text);background:var(--warn-bg);padding:8px 11px;border-radius:10px;">
+                  ⏳ ${escapeHtml(assignedRider)} ke accept karne ka intezar hai...
+                </div>
+              ` : ""}
+
+              <div class="address-box">
+                <strong>📍 Delivery Location / Address</strong>
+                <div>${escapeHtml(data.customerAddress || "No address")}</div>
+                ${mapUrl
+                  ? `<a class="map-open-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">🗺 Open Customer Location on Map ➔</a>`
+                  : ""}
+              </div>
+
+              <div class="share-actions-row">
+                <button type="button" class="btn-copy-all" data-copy-order="${escapeHtml(snap.id)}">📋 Copy Details</button>
+                <a class="btn-wa-share" href="${escapeHtml(waShareUrl)}" target="_blank" rel="noopener noreferrer">📲 WhatsApp Share</a>
+              </div>
+
+              <ul class="order-items">${itemsHtml}</ul>
+
+              ${subtotal > 0 || delivFee > 0 ? `
+                <div class="bill-meta-line">
+                  <span>Items Subtotal: ₹${subtotal}</span>
+                  <span>Delivery Fee: ₹${delivFee}</span>
+                </div>
+              ` : ""}
+
+              <div>
+                <div class="rider-link-box">
+                  <input type="url" class="rider-link-input" data-rider-input="${escapeHtml(snap.id)}" placeholder="Paste rider Google Maps / live link..." value="${escapeHtml(riderLink)}" />
+                  <button type="button" class="btn-save-link" data-save-rider="${escapeHtml(snap.id)}">Save Link</button>
+                </div>
+                <div class="rider-actions-sub">
+                  <a class="btn-wa-import" href="https://wa.me/" target="_blank" rel="noopener noreferrer">📲 Import from WhatsApp</a>
+                  <button type="button" class="btn-wa-import" data-paste-rider="${escapeHtml(snap.id)}">📋 Paste Copied Link</button>
+                </div>
+              </div>
+
+              ${getAdminActionControls(snap.id, status)}
+
+              <div class="order-footer">
+                <span class="total-amt">Total: ₹${Number(data.totalAmount) || 0}</span>
+                ${status === "Delivered"
+                  ? `<span style="font-size:12px;font-weight:800;color:var(--done-text);">✔ Received by Customer</span>`
+                  : pickedUp
+                    ? `<span style="font-size:12px;font-weight:800;color:var(--info-text);">📦 Picked-Up (Rider Locked)</span>`
+                    : `<select class="status-select" data-order-id="${escapeHtml(snap.id)}">
+                        <option value="New" ${status === "New" ? "selected" : ""}>New (Ringing)</option>
+                        <option value="Preparing" ${status === "Preparing" ? "selected" : ""}>Preparing</option>
+                        <option value="Ready" ${status === "Ready" ? "selected" : ""}>Ready</option>
+                        <option value="Out of Stock" ${status === "Out of Stock" ? "selected" : ""}>Out of Stock</option>
+                      </select>`}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        ordersGrid.querySelectorAll("[data-assign-rider]").forEach(sel => {
+          sel.addEventListener("change", async () => {
+            const orderId = sel.dataset.assignRider;
+            try {
+              await updateDoc(doc(db, "orders", orderId), {
+                assignedRider: sel.value,
+                riderAccepted: false,
+                riderSentAt: serverTimestamp()
+              });
+            } catch (err) {
+              console.error("Rider assign error:", err);
+            }
+          });
+        });
+
+        ordersGrid.querySelectorAll("[data-oos-trigger]").forEach(btn => {
+          btn.addEventListener("click", () => openOosOrderModal(btn.dataset.oosTrigger));
+        });
+
+        ordersGrid.querySelectorAll("[data-paste-rider]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const orderId = btn.dataset.pasteRider;
+            const inputEl = ordersGrid.querySelector(`[data-rider-input="${orderId}"]`);
+            if (!inputEl) return;
+            try {
+              const clipText = (await navigator.clipboard.readText() || "").trim();
+              if (!clipText) return alert("Clipboard khali hai.");
+              inputEl.value = /^https?:\/\//i.test(clipText) ? clipText : `https://${clipText}`;
+            } catch (_) {
+              inputEl.focus();
+            }
+          });
+        });
+
+        ordersGrid.querySelectorAll(".btn-copy-all").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const snap = latestDocs.find(d => d.id === btn.dataset.copyOrder);
+            if (!snap) return;
+            try {
+              await navigator.clipboard.writeText(buildOrderShareText(snap.id, snap.data()));
+              btn.textContent = "✓ Copied!";
+              setTimeout(() => { btn.textContent = "📋 Copy Details"; }, 1400);
+            } catch (_) {}
+          });
+        });
+
+        ordersGrid.querySelectorAll(".quick-step-btn").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            btn.disabled = true;
+            await setOrderStatus(btn.dataset.quickId, btn.dataset.nextStatus);
+          });
+        });
+
+        ordersGrid.querySelectorAll(".status-select").forEach(sel => {
+          sel.addEventListener("change", async () => {
+            if (sel.value === "Out of Stock") {
+              openOosOrderModal(sel.dataset.orderId);
+            } else {
+              await setOrderStatus(sel.dataset.orderId, sel.value);
+            }
+          });
+        });
+
+        ordersGrid.querySelectorAll(".btn-save-link").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const orderId = btn.dataset.saveRider;
+            const inputEl = ordersGrid.querySelector(`[data-rider-input="${orderId}"]`);
+            const rawLink = (inputEl ? inputEl.value : "").trim();
+            const safeLink = rawLink && !/^https?:\/\//i.test(rawLink) ? `https://${rawLink}` : rawLink;
+            btn.disabled = true;
+            btn.textContent = "Saving...";
+            try {
+              await updateDoc(doc(db, "orders", orderId), { riderMapLink: safeLink });
+              btn.textContent = "Saved!";
+              setTimeout(() => { btn.textContent = "Save Link"; btn.disabled = false; }, 1200);
+            } catch (_) {
+              btn.textContent = "Save Link";
+              btn.disabled = false;
+            }
+          });
+        });
+      }
+
+      setInterval(() => {
+        if (latestDocs.length) renderOrders(latestDocs);
+      }, 1000);
+
+      async function saveMenuItemsToCloud(itemsArray) {
+        managedMenuItems = itemsArray;
+        renderMenuManagerList();
+        try {
+          await setDoc(MENU_DOC_REF, {
+            items: managedMenuItems,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        } catch (err) {
+          console.error("Save menu error:", err);
+          alert("Menu save karne mein error aaya.");
+        }
+      }
+
+      document.getElementById("seedDefaultMenuBtn").addEventListener("click", async () => {
+        if (!confirm(`Saare ${BASE_DEFAULT_MENU.length} base menu items ko cloud par sync karein?`)) return;
+        await saveMenuItemsToCloud([...BASE_DEFAULT_MENU]);
+        alert(`Saare ${BASE_DEFAULT_MENU.length} menu items cloud par sync ho gaye!`);
+      });
+
+      const pickNewItemPhotoBtn = document.getElementById("pickNewItemPhotoBtn");
+      const newItemPhotoFile = document.getElementById("newItemPhotoFile");
+      const newItemPhotoStatus = document.getElementById("newItemPhotoStatus");
+
+      pickNewItemPhotoBtn.addEventListener("click", () => newItemPhotoFile.click());
+      newItemPhotoFile.addEventListener("change", () => {
+        const f = newItemPhotoFile.files && newItemPhotoFile.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById("newItemImg").value = String(reader.result || "");
+          newItemPhotoStatus.textContent = `Selected: ${f.name}`;
+        };
+        reader.readAsDataURL(f);
+      });
+
+      document.getElementById("addNewMenuItemBtn").addEventListener("click", async () => {
+        const name = document.getElementById("newItemName").value.trim();
+        const category = document.getElementById("newItemCategory").value;
+        const flavor = document.getElementById("newItemFlavor").value.trim() || "Freshly prepared vegetarian dish";
+        const halfPrice = parseInt(document.getElementById("newItemHalfPrice").value, 10);
+        const fullPrice = parseInt(document.getElementById("newItemFullPrice").value, 10);
+        const img = document.getElementById("newItemImg").value.trim() || FALLBACK_IMG;
+
+        if (!name || isNaN(halfPrice) || halfPrice <= 0) {
+          alert("Dish ka naam aur sahi price daalein.");
+          return;
+        }
+
+        const options = !isNaN(fullPrice) && fullPrice > 0
+          ? [{ label: "Half", price: halfPrice }, { label: "Full", price: fullPrice }]
+          : [{ label: "Standard", price: halfPrice }];
+
+        const updated = [
+          { name, category, flavor, img, outOfStock: false, options },
+          ...managedMenuItems
+        ];
+
+        await saveMenuItemsToCloud(updated);
+        document.getElementById("newItemName").value = "";
+        document.getElementById("newItemFlavor").value = "";
+        document.getElementById("newItemHalfPrice").value = "";
+        document.getElementById("newItemFullPrice").value = "";
+        document.getElementById("newItemImg").value = "";
+        newItemPhotoStatus.textContent = "Photo URL paste karein ya image file select karein.";
+        alert(`"${name}" menu mein add ho gaya aur index.html par live dikh raha hai!`);
+      });
+
+      document.getElementById("mgrSearchInput").addEventListener("input", () => {
+        renderMenuManagerList();
+      });
+
+      function renderMenuManagerList() {
+        const listEl = document.getElementById("menuManagerList");
+        if (!listEl) return;
+
+        if (!Array.isArray(managedMenuItems) || !managedMenuItems.length) {
+          managedMenuItems = [...BASE_DEFAULT_MENU];
+        }
+
+        const q = (document.getElementById("mgrSearchInput").value || "").trim().toLowerCase();
+
+        const filtered = managedMenuItems
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) =>
+            !q ||
+            String(item.name || "").toLowerCase().includes(q) ||
+            String(item.category || "").toLowerCase().includes(q)
+          );
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="empty-msg">Koi menu item nahi mili. Upar se nayi item add karein ya Base Menu sync karein.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(({ item, idx }) => {
+          const isOos = Boolean(item.outOfStock);
+          const optsHtml = (item.options || []).map((opt, oIdx) => `
+            <label class="rate-box">
+              <span>${escapeHtml(opt.label)} ₹</span>
+              <input type="number" data-rate-item="${idx}" data-rate-opt="${oIdx}" value="${Number(opt.price) || 0}">
+            </label>
+          `).join("");
+
+          return `
+            <div class="menu-mgr-row ${isOos ? "item-oos" : ""}">
+              <div class="mgr-item-left">
+                <img class="mgr-thumb" src="${escapeHtml(item.img || FALLBACK_IMG)}" alt="${escapeHtml(item.name)}" onerror="this.src='${FALLBACK_IMG}'">
+                <div>
+                  <strong style="font-size:15px;display:block;">${escapeHtml(item.name)}</strong>
+                  <span style="font-size:12px;color:var(--ink-muted);">${escapeHtml(item.category)} • ${escapeHtml(item.flavor || "")}</span>
+                  <div style="margin-top:4px;font-size:11.5px;font-weight:800;color:${isOos ? "var(--danger-text)" : "var(--partner-green-dark)"};">
+                    ${isOos ? "🚫 OUT OF STOCK (index.html par disabled)" : "✅ IN STOCK (Available)"}
+                  </div>
+                </div>
+              </div>
+
+              <div class="mgr-controls">
+                ${optsHtml}
+                <button type="button" class="p-btn btn-test" data-save-rate="${idx}">💾 Save Rate</button>
+                <button type="button" class="p-btn btn-file" data-change-photo="${idx}">🖼 Photo URL</button>
+                <button type="button" class="p-btn ${isOos ? "btn-enable" : "btn-stop"}" data-toggle-oos="${idx}">
+                  ${isOos ? "✅ Mark In Stock" : "🚫 Mark Out of Stock"}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-save-rate]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const idx = parseInt(btn.dataset.saveRate, 10);
+            const updated = [...managedMenuItems];
+            const target = { ...updated[idx], options: updated[idx].options.map(o => ({ ...o })) };
+            listEl.querySelectorAll(`[data-rate-item="${idx}"]`).forEach(inp => {
+              const oIdx = parseInt(inp.dataset.rateOpt, 10);
+              const val = parseInt(inp.value, 10);
+              if (!isNaN(val) && val > 0) target.options[oIdx].price = val;
+            });
+            updated[idx] = target;
+            await saveMenuItemsToCloud(updated);
+          });
+        });
+
+        listEl.querySelectorAll("[data-change-photo]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const idx = parseInt(btn.dataset.changePhoto, 10);
+            const currentUrl = managedMenuItems[idx].img || "";
+            const nextUrl = prompt("Nayi Photo ka URL paste karein (https://...):", currentUrl);
+            if (!nextUrl || !nextUrl.trim()) return;
+            const updated = [...managedMenuItems];
+            updated[idx] = { ...updated[idx], img: nextUrl.trim() };
+            await saveMenuItemsToCloud(updated);
+          });
+        });
+
+        listEl.querySelectorAll("[data-toggle-oos]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const idx = parseInt(btn.dataset.toggleOos, 10);
+            const updated = [...managedMenuItems];
+            updated[idx] = { ...updated[idx], outOfStock: !updated[idx].outOfStock };
+            await saveMenuItemsToCloud(updated);
+          });
+        });
+      }
+
+      onSnapshot(SETTINGS_DOC_REF, (snap) => {
+        if (snap.exists()) {
+          storeConfig = { ...storeConfig, ...snap.data() };
+        }
+        syncOutletControlUI();
+      });
+
+      onSnapshot(MENU_DOC_REF, async (snap) => {
+        if (snap.exists() && Array.isArray(snap.data().items) && snap.data().items.length) {
+          managedMenuItems = snap.data().items;
+        } else {
+          managedMenuItems = [...BASE_DEFAULT_MENU];
+          try {
+            await setDoc(MENU_DOC_REF, { items: managedMenuItems, updatedAt: serverTimestamp() }, { merge: true });
+          } catch (err) {
+            console.error("Initial menu seed error:", err);
+          }
+        }
+        renderMenuManagerList();
+      }, (err) => {
+        console.error("Menu listener error:", err);
+        managedMenuItems = [...BASE_DEFAULT_MENU];
+        renderMenuManagerList();
+      });
+
+      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snapshot) => {
+        latestDocs = snapshot.docs;
+        renderOrders(snapshot.docs);
+        syncRingWithPendingOrders(snapshot.docs);
+      });
+    }
+  </script>
+</body>
+</html>

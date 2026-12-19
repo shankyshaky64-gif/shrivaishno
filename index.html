@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shri Vaishno Sudh Soyabeen Chaap — Order Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --swiggy-orange: #fc8019;
+    --swiggy-orange-dark: #e46d0d;
+    --swiggy-orange-soft: #fff3e8;
+    --veg-green: #1ba672;
+    --veg-green-dark: #15875c;
+    --bg-page: #f4f5f7;
+    --bg-white: #ffffff;
+    --text-main: #1c1e24;
+    --text-sub: #535665;
+    --text-muted: #7e808c;
+    --border-light: #e9e9eb;
+    --danger-bg: #fef2f2;
+    --danger-text: #b91c1c;
+    --oos-bg: #f3e8ff;
+    --oos-text: #7e22ce;
+    --shadow-sm: 0 2px 8px rgba(28, 30, 36, 0.06);
+    --shadow-md: 0 8px 24px rgba(28, 30, 36, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.45;
+    padding-bottom: 90px;
+}
+
+/* --- STICKY TOP NAVBAR --- */
+header {
+    background: var(--bg-white);
+    box-shadow: 0 4px 16px rgba(40, 44, 63, 0.07);
+    padding: 12px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+}
+
+.brand-logo-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fc8019 0%, #ff5200 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(252, 128, 25, 0.3);
+}
+
+.brand-info h1 {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.brand-loc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.brand-loc span {
+    color: var(--swiggy-orange);
+    font-weight: 700;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    color: var(--swiggy-orange);
+    background: var(--swiggy-orange-soft);
+}
+
+.nav-cart-pill {
+    background: var(--veg-green);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+}
+
+.your-orders-btn {
+    background: var(--swiggy-orange);
+    color: #fff;
+    border: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(252, 128, 25, 0.25);
+    transition: 0.18s;
+}
+
+.your-orders-btn:hover {
+    background: var(--swiggy-orange-dark);
+}
+
+.order-count-badge {
+    background: #fff;
+    color: var(--swiggy-orange-dark);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+
+.account-chip-btn {
+    background: #f3f4f6;
+    color: var(--text-main);
+    border: 1px solid #d4d5d9;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    max-width: 130px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- CONTAINER --- */
+.main-wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 16px;
+}
+
+/* --- OFFLINE BANNER --- */
+.offline-banner {
+    display: none;
+    background: var(--danger-bg);
+    border: 1.5px solid #fca5a5;
+    color: var(--danger-text);
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- ACTIVE ORDER BANNER (PERSISTENT UNTIL DELIVERED) --- */
+.active-order-banner {
+    background: linear-gradient(135deg, #fff8f2 0%, #ffffff 100%);
+    border: 1.5px solid #ffb97d;
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.active-order-banner strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.active-order-banner span {
+    font-size: 12.5px;
+    color: var(--text-sub);
+}
+
+.banner-track-link {
+    background: var(--veg-green);
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* --- RESTAURANT INFO CARD --- */
+.restaurant-banner {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+    margin-bottom: 18px;
+}
+
+.rest-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--border-light);
+}
+
+.rest-title {
+    font-size: clamp(21px, 3.2vw, 28px);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.3px;
+}
+
+.rest-cuisines {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    margin-top: 4px;
+}
+
+.rest-address-line {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+.rating-box {
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 8px 12px;
+    text-align: center;
+    background: #fafafa;
+    min-width: 88px;
+}
+
+.rating-score {
+    color: var(--veg-green);
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.rating-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+.rest-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 14px;
+    align-items: center;
+}
+
+.meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    background: #f8f9fa;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-light);
+}
+
+.meta-chip.status-open {
+    color: var(--veg-green-dark);
+    background: #eafaf2;
+    border-color: #86efac;
+}
+
+.meta-chip.status-closed {
+    color: var(--danger-text);
+    background: var(--danger-bg);
+    border-color: #fca5a5;
+}
+
+.meta-chip.veg {
+    color: var(--veg-green);
+    background: #eefbf5;
+    border-color: #bfead7;
+}
+
+.meta-chip.offer {
+    color: var(--swiggy-orange-dark);
+    background: var(--swiggy-orange-soft);
+    border-color: #ffd7b5;
+}
+
+/* --- DEALS & SPECIALS STRIP --- */
+.deals-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.deal-card {
+    background: linear-gradient(135deg, #fff8f2 0%, #ffffff 100%);
+    border: 1px solid #ffd8b8;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.deal-card strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.deal-card span {
+    font-size: 12px;
+    color: var(--text-sub);
+}
+
+.deal-tag {
+    background: var(--swiggy-orange);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+/* --- WHAT'S ON YOUR MIND (CATEGORY CIRCLES) --- */
+.mind-section {
+    background: var(--bg-white);
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+}
+
+.section-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 10px;
+}
+
+.section-head-row h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.mind-scroll {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+}
+
+.mind-item {
+    flex: 0 0 auto;
+    width: 96px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.mind-item:hover {
+    transform: translateY(-3px);
+}
+
+.mind-img-ring {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 7px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.5px solid transparent;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.2s;
+}
+
+.mind-item.active .mind-img-ring {
+    border-color: var(--swiggy-orange);
+    box-shadow: 0 4px 14px rgba(252, 128, 25, 0.35);
+}
+
+.mind-img-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mind-item span {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    line-height: 1.25;
+}
+
+.mind-item.active span {
+    color: var(--swiggy-orange);
+}
+
+/* --- SEARCH & FILTER BAR --- */
+.search-filter-bar {
+    background: var(--bg-white);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+    position: sticky;
+    top: 68px;
+    z-index: 900;
+}
+
+.search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.search-input-wrap input {
+    width: 100%;
+    padding: 12px 42px 12px 16px;
+    background: #f2f3f5;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    outline: none;
+    transition: 0.2s;
+}
+
+.search-input-wrap input:focus {
+    background: #fff;
+    border-color: var(--swiggy-orange);
+}
+
+.search-icon {
+    position: absolute;
+    right: 14px;
+    color: var(--text-muted);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.quick-tag-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.quick-chip {
+    background: #fff;
+    color: var(--text-sub);
+    border: 1px solid #d4d5d9;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.18s;
+}
+
+.quick-chip.active {
+    background: var(--swiggy-orange-soft);
+    color: var(--swiggy-orange-dark);
+    border-color: var(--swiggy-orange);
+}
+
+.pill-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+
+.filter-pill {
+    flex: 0 0 auto;
+    background: #fff;
+    color: var(--text-sub);
+    border: 1px solid #d4d5d9;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+    background: var(--text-main);
+    color: #fff;
+    border-color: var(--text-main);
+}
+
+/* --- SWIGGY DISH LIST CARDS --- */
+.menu-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 4px;
+}
+
+.menu-list-header h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.menu-list-header span {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.swiggy-menu-list {
+    background: var(--bg-white);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+    padding: 6px 20px;
+}
+
+.swiggy-dish-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.swiggy-dish-row:last-child {
+    border-bottom: none;
+}
+
+.swiggy-dish-row.is-oos {
+    opacity: 0.72;
+    background: #fafafa;
+}
+
+.dish-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.dish-meta-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.veg-mark {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--veg-green);
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.veg-mark::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--veg-green);
+}
+
+.bestseller-badge {
+    background: #fff1e6;
+    color: #e65100;
+    border: 1px solid #ffbe85;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    letter-spacing: 0.3px;
+}
+
+.oos-tag {
+    display: inline-block;
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid #fca5a5;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+}
+
+.dish-cat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.dish-left h4 {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.dish-price-tag {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.dish-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.portion-select {
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid #d4d5d9;
+    background: #f9f9fb;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    outline: none;
+    max-width: 220px;
+}
+
+.dish-right {
+    position: relative;
+    width: 138px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.dish-photo {
+    width: 138px;
+    height: 122px;
+    border-radius: 14px;
+    object-fit: cover;
+    display: block;
+    background: #f1f2f4;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.swiggy-add-btn {
+    position: relative;
+    margin-top: -18px;
+    width: 106px;
+    height: 36px;
+    background: #ffffff;
+    color: var(--veg-green);
+    border: 1px solid #d4d5d9;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(28, 30, 36, 0.12);
+    transition: 0.15s;
+}
+
+.swiggy-add-btn:hover:not(:disabled) {
+    background: #eefbf5;
+    border-color: var(--veg-green);
+}
+
+.swiggy-add-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    color: var(--danger-text);
+}
+
+.customisable-hint {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+/* --- CHECKOUT & CART SECTION --- */
+.checkout-card {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    margin-top: 24px;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.cart-item-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.cart-item-title strong {
+    font-size: 14px;
+    color: var(--text-main);
+    display: block;
+}
+
+.cart-item-title small {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.swiggy-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d4d5d9;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.swiggy-stepper button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--veg-green);
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.swiggy-stepper button:hover {
+    background: #eefbf5;
+}
+
+.swiggy-stepper span {
+    padding: 0 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--veg-green);
+}
+
+.form-block {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-light);
+}
+
+.form-block-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.form-block-head label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.gps-pill-btn {
+    background: var(--swiggy-orange-soft);
+    color: var(--swiggy-orange-dark);
+    border: 1px solid #ffd2ad;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gps-pill-btn:hover {
+    background: #ffe6d1;
+}
+
+.clean-input,
+.clean-select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid #d4d5d9;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--text-main);
+    background: #fff;
+    outline: none;
+}
+
+.clean-input:focus,
+.clean-select:focus {
+    border-color: var(--swiggy-orange);
+}
+
+.clean-input.error-field {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.helper-text {
+    font-size: 12px;
+    margin-top: 6px;
+    color: var(--text-muted);
+    word-break: break-word;
+}
+
+.helper-text.error-text {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.helper-text.ok-text {
+    color: var(--veg-green-dark);
+    font-weight: 600;
+}
+
+.bill-card {
+    background: #f8f9fb;
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.bill-card h4 {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+
+.bill-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: var(--text-sub);
+    padding: 6px 0;
+    gap: 10px;
+}
+
+.bill-line.total {
+    border-top: 1.5px solid #dfe1e6;
+    margin-top: 8px;
+    padding-top: 12px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.place-order-btn {
+    width: 100%;
+    margin-top: 16px;
+    background: var(--veg-green);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(27, 166, 114, 0.3);
+    transition: 0.2s;
+}
+
+.place-order-btn:hover:not(:disabled) {
+    background: var(--veg-green-dark);
+}
+
+.place-order-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* --- YOUR ORDERS SECTION --- */
+.your-orders-section {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    margin-top: 22px;
+}
+
+.customer-order-card {
+    background: #f8f9fb;
+    border: 1.5px solid var(--border-light);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.customer-order-card.active-order {
+    background: #fffdf9;
+    border-color: #ffb87a;
+}
+
+.customer-order-card.has-oos-req {
+    background: #faf5ff;
+    border-color: #c084fc;
+}
+
+.cust-order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-light);
+}
+
+.status-pill {
+    background: var(--swiggy-orange-soft);
+    color: var(--swiggy-orange-dark);
+    border: 1px solid #ffd2ad;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.status-pill.delivered {
+    background: #eafaf2;
+    color: var(--veg-green-dark);
+    border-color: #bcebd4;
+}
+
+.status-pill.oos {
+    background: var(--oos-bg);
+    color: var(--oos-text);
+    border-color: #d8b4fe;
+}
+
+.oos-request-box {
+    background: var(--oos-bg);
+    border: 1.5px solid #d8b4fe;
+    color: #581c87;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.oos-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-oos-cut {
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn-oos-replace {
+    background: var(--swiggy-orange);
+    color: #fff;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.cust-order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.btn-track-mini {
+    background: var(--swiggy-orange);
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+.btn-receive-order {
+    background: var(--veg-green);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* --- OUTLET & MAP FOOTER --- */
+.outlet-card {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    margin-top: 22px;
+}
+
+.outlet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.outlet-box {
+    background: #f8f9fb;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    font-size: 13.5px;
+    color: var(--text-sub);
+}
+
+.outlet-box strong {
+    display: block;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    font-size: 14.5px;
+}
+
+.map-frame {
+    width: 100%;
+    height: 230px;
+    border: 0;
+    border-radius: 14px;
+}
+
+/* --- SIGN-IN MODAL --- */
+.signin-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 30, 36, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 3000;
+}
+
+.signin-backdrop.open {
+    display: flex;
+}
+
+.signin-modal {
+    width: 100%;
+    max-width: 410px;
+    background: var(--bg-white);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border-light);
+}
+
+.signin-badge {
+    display: inline-block;
+    background: var(--swiggy-orange-soft);
+    color: var(--swiggy-orange-dark);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.signin-modal h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.signin-modal p {
+    font-size: 13px;
+    color: var(--text-sub);
+    margin-bottom: 16px;
+}
+
+.field-group {
+    margin-bottom: 13px;
+}
+
+.field-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-main);
+}
+
+.signin-submit-btn {
+    width: 100%;
+    background: var(--swiggy-orange);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.signin-submit-btn:hover {
+    background: var(--swiggy-orange-dark);
+}
+
+.signin-skip-btn {
+    width: 100%;
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px;
+    margin-top: 6px;
+    cursor: pointer;
+}
+
+/* --- FLOATING BOTTOM CART BAR --- */
+.floating-cart-bar {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 28px);
+    max-width: 720px;
+    background: var(--veg-green);
+    color: #fff;
+    padding: 13px 20px;
+    border-radius: 14px;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 28px rgba(27, 166, 114, 0.42);
+    z-index: 1100;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 14.5px;
+}
+
+.toast {
+    position: fixed;
+    top: 82px;
+    right: 20px;
+    background: var(--text-main);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: 0.25s;
+    z-index: 2000;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 820px) {
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+    .nav-item.hide-mobile {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .account-chip-btn {
+        display: none;
+    }
+    .dish-right {
+        width: 116px;
+    }
+    .dish-photo {
+        width: 116px;
+        height: 106px;
+    }
+    .swiggy-add-btn {
+        width: 92px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUICK SIGN-IN MODAL (NAME + MOBILE NUMBER AUTO LOGIN) -->
+<div class="signin-backdrop" id="signInBackdrop">
+    <div class="signin-modal">
+        <span class="signin-badge">FLIPKART / SHOPSY STYLE INSTANT ACCOUNT</span>
+        <h2>Sign In with Name & Mobile</h2>
+        <p>Sirf apna naam aur mobile number daalein — is phone mein aapka account automatic login rahega aur saare orders save rahenge.</p>
+        <form id="quickSignInForm" onsubmit="handleQuickSignIn(event)">
+            <div class="field-group">
+                <label for="authNameInput">Your Name *</label>
+                <input type="text" id="authNameInput" class="clean-input" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            <div class="field-group">
+                <label for="authPhoneInput">Mobile Number *</label>
+                <input type="tel" id="authPhoneInput" class="clean-input" placeholder="10-digit mobile number" maxlength="15" required>
+            </div>
+            <button type="submit" class="signin-submit-btn">Continue & Save Account ➔</button>
+            <button type="button" class="signin-skip-btn" onclick="closeSignInModal()">Browse Menu First</button>
+        </form>
+    </div>
+</div>
+
+<!-- STICKY TOP HEADER -->
+<header>
+    <a href="#top" class="brand-area">
+        <div class="brand-logo-box">SV</div>
+        <div class="brand-info">
+            <h1>Shri Vaishno Chaap</h1>
+            <div class="brand-loc">📍 <span>Abohar</span> • Circular Rd</div>
+        </div>
+    </a>
+
+    <div class="nav-actions">
+        <a href="#menu-section" class="nav-item hide-mobile">Menu</a>
+        <a href="#checkout-section" class="nav-item hide-mobile">
+            Cart <span class="nav-cart-pill" id="navCartCount">0</span>
+        </a>
+        <button type="button" class="account-chip-btn" id="accountHeaderBtn" onclick="openSignInModal()">
+            Sign In
+        </button>
+        <button type="button" class="your-orders-btn" onclick="scrollToYourOrders()">
+            📦 Your Orders <span class="order-count-badge" id="yourOrdersCountBadge">0</span>
+        </button>
+    </div>
+</header>
+
+<div class="main-wrap" id="top">
+
+    <!-- LIVE OFFLINE / CLOSED BANNER -->
+    <div class="offline-banner" id="offlineBanner">
+        🚫 <span id="offlineBannerText">Restaurant abhi OFFLINE / BAND hai. Order abhi accept nahi honge.</span>
+    </div>
+
+    <!-- PERSISTENT ACTIVE ORDER BANNER (UNTIL DELIVERED) -->
+    <div class="active-order-banner" id="activeOrderBanner">
+        <div>
+            <strong id="activeBannerTitle">Active Order #------</strong>
+            <span id="activeBannerSub">Status: Preparing • Jab tak order receive nahi hoga, yahan safe rahega.</span>
+        </div>
+        <a href="track.html" id="activeBannerLink" class="banner-track-link">Track Live & Receive ➔</a>
+    </div>
+
+    <!-- RESTAURANT HEADER CARD -->
+    <div class="restaurant-banner">
+        <div class="rest-top-row">
+            <div>
+                <h2 class="rest-title">Shri Vaishno Sudh Soyabeen Chaap</h2>
+                <div class="rest-cuisines">North Indian, Tandoori Chaap, Paneer Tikka, Momos, Indo-Chinese</div>
+                <div class="rest-address-line">Circular Rd, opp. Singh Sabha Guruduara, Bhagat Singh Chowk, Abohar</div>
+            </div>
+            <div class="rating-box">
+                <div class="rating-score">★ 4.8</div>
+                <div class="rating-count">1K+ Orders</div>
+            </div>
+        </div>
+
+        <div class="rest-meta-strip">
+            <span class="meta-chip status-open" id="liveStoreStatusChip">● OPEN FOR ORDERS</span>
+            <span class="meta-chip veg">🟢 100% Pure Vegetarian</span>
+            <span class="meta-chip" id="liveTimingChip">🕒 25–35 mins • Open 4:00 PM – 10:00 PM</span>
+            <span class="meta-chip offer">🛵 Delivery ₹40/km (Min ₹40)</span>
+        </div>
+    </div>
+
+    <!-- SPECIALS & QUICK HIGHLIGHTS STRIP -->
+    <div class="deals-strip">
+        <div class="deal-card">
+            <div>
+                <strong>Abohar Favorite Chaap</strong>
+                <span>Malai, Afgani & Tandoori Half/Full</span>
+            </div>
+            <span class="deal-tag">TOP PICK</span>
+        </div>
+        <div class="deal-card">
+            <div>
+                <strong>Instant Account & Orders</strong>
+                <span>Orders stay saved until delivered</span>
+            </div>
+            <span class="deal-tag">AUTO SAVE</span>
+        </div>
+        <div class="deal-card">
+            <div>
+                <strong>Pure Veg Kitchen</strong>
+                <span>Freshly roasted & tossed to order</span>
+            </div>
+            <span class="deal-tag">100% VEG</span>
+        </div>
+    </div>
+
+    <!-- WHAT'S ON YOUR MIND (CATEGORY CAROUSEL) -->
+    <div class="mind-section">
+        <div class="section-head-row">
+            <h2>What's on your mind?</h2>
+        </div>
+        <div class="mind-scroll" id="mindCarousel"></div>
+    </div>
+
+    <!-- SEARCH & FILTER PILLS -->
+    <div class="search-filter-bar" id="menu-section">
+        <div class="search-input-wrap">
+            <input
+                type="text"
+                id="menuSearchInput"
+                placeholder="Search for Malai Chaap, Momos, Paneer Tikka, Noodles..."
+                oninput="onSearchInput()"
+            >
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="quick-tag-row">
+            <button type="button" class="quick-chip active" id="chipAll" onclick="setQuickFilter('all')">All Dishes</button>
+            <button type="button" class="quick-chip" id="chipBestseller" onclick="setQuickFilter('bestseller')">🔥 Bestsellers</button>
+            <button type="button" class="quick-chip" id="chipDiet" onclick="setQuickFilter('diet')">🥗 Diet / Roasted</button>
+        </div>
+        <div class="pill-strip" id="categoryPills"></div>
+    </div>
+
+    <!-- DISH LIST -->
+    <div class="menu-list-header">
+        <h3 id="activeMenuHeading">Recommended Dishes</h3>
+        <span id="dishCountLabel"></span>
+    </div>
+    <div class="swiggy-menu-list" id="menuListContainer"></div>
+
+    <!-- CART & CHECKOUT SECTION -->
+    <div class="checkout-card" id="checkout-section">
+        <div class="section-head-row">
+            <h2>🛒 Your Cart & Delivery Details</h2>
+        </div>
+
+        <div class="checkout-grid">
+            <div>
+                <div id="cartItems"></div>
+
+                <!-- CUSTOMER ADDRESS / GPS -->
+                <div class="form-block">
+                    <div class="form-block-head">
+                        <label for="customerLocationInput">📍 Delivery Address / Location *</label>
+                        <button type="button" class="gps-pill-btn" onclick="fetchCustomerLocation()">
+                            📡 Detect My GPS
+                        </button>
+                    </div>
+                    <input
+                        type="text"
+                        id="customerLocationInput"
+                        class="clean-input"
+                        placeholder="House/Shop no., street, landmark (e.g. Circular Rd, 1.5 km)..."
+                        oninput="onCustomerLocationInput()"
+                    >
+                    <div class="helper-text error-text" id="locationStatus">
+                        Address ya GPS location daalne ke baad hi order confirm hoga.
+                    </div>
+                </div>
+
+                <!-- DISTANCE FILTER -->
+                <div class="form-block">
+                    <div class="form-block-head">
+                        <label for="deliveryKmSelect">🛵 Delivery Distance (₹40/km, Min ₹40)</label>
+                    </div>
+                    <select id="deliveryKmSelect" class="clean-select" onchange="onKmDropdownChange()">
+                        <option value="0.5" selected>Up to 0.5 km (Min ₹40)</option>
+                        <option value="1">1 km (₹40)</option>
+                        <option value="1.5">1.5 km (₹60)</option>
+                        <option value="2">2 km (₹80)</option>
+                        <option value="3">3 km (₹120)</option>
+                        <option value="4">4 km (₹160)</option>
+                        <option value="5">5 km (₹200)</option>
+                        <option value="custom">Custom Distance (Enter KM)</option>
+                    </select>
+
+                    <div id="customKmRow" style="display:none;margin-top:10px;">
+                        <input
+                            type="number"
+                            id="customKmInput"
+                            class="clean-input"
+                            min="0.1"
+                            max="50"
+                            step="0.1"
+                            placeholder="Enter exact distance in KM (e.g. 1.2)"
+                            oninput="showCart()"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- BILL DETAILS -->
+            <div class="bill-card">
+                <h4>Bill Details</h4>
+                <div class="bill-line">
+                    <span>Account</span>
+                    <strong id="checkoutAccountSummary">Not Signed In</strong>
+                </div>
+                <div class="bill-line">
+                    <span>Item Total</span>
+                    <strong id="subtotalDisplay">₹0</strong>
+                </div>
+                <div class="bill-line">
+                    <span id="deliveryLabelText">Delivery Fee (0.5 km)</span>
+                    <strong id="deliveryChargeDisplay">₹0</strong>
+                </div>
+                <div class="bill-line total">
+                    <span>TO PAY</span>
+                    <span id="total">₹0</span>
+                </div>
+
+                <button type="button" class="place-order-btn" id="placeOrderBtn" onclick="sendOrder()">
+                    Place Order & Track Live ➔
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- YOUR ORDERS SECTION (SAVED UNTIL DELIVERED / RECEIVED + OOS ACTIONS) -->
+    <div class="your-orders-section" id="your-orders-section">
+        <div class="section-head-row" style="margin-bottom:6px;">
+            <h2>📦 Your Orders</h2>
+            <button type="button" class="gps-pill-btn" onclick="refreshCustomerOrders()">↻ Refresh Orders</button>
+        </div>
+        <p style="font-size:13px;color:var(--text-sub);" id="yourOrdersSubtitle">
+            Apne mobile number se sign in karein taaki aapke saare active aur past orders yahan dikhein.
+        </p>
+        <div id="customerOrdersList"></div>
+    </div>
+
+    <!-- OUTLET INFO & MAP -->
+    <div class="outlet-card">
+        <div class="section-head-row">
+            <h2>Outlet Location & Contact</h2>
+        </div>
+        <div class="outlet-grid">
+            <div class="outlet-box">
+                <strong>Address</strong>
+                Circular Rd, opp. Singh Sabha Guruduara, Bhagat Singh Chowk, Abohar, Punjab 152116
+                <div style="margin-top:6px;">
+                    <a href="https://maps.app.goo.gl/WMhYBBG4BxbvKxcdA" target="_blank" style="color:#fc8019;font-weight:700;text-decoration:none;">
+                        Open in Google Maps ➔
+                    </a>
+                </div>
+            </div>
+            <div class="outlet-box">
+                <strong>Kitchen Contact</strong>
+                +91 9780461578
+            </div>
+            <div class="outlet-box">
+                <strong>Opening Hours</strong>
+                <span id="outletHoursText">Open Daily: 4:00 PM – 10:00 PM</span>
+            </div>
+        </div>
+        <iframe
+            class="map-frame"
+            src="https://maps.google.com/maps?q=Shri%20Vaishno%20Sudh%20Soyabeen%20Chaap%2C%20Circular%20Rd%2C%20Krishna%20Nagri%2C%20Abohar%2C%20Punjab%20152116&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Shri Vaishno Sudh Soyabeen Chaap Location">
+        </iframe>
+    </div>
+
+</div>
+
+<!-- FLOATING SWIGGY VIEW CART BAR -->
+<a href="#checkout-section" class="floating-cart-bar" id="floatingCartBar">
+    <span id="floatingCartSummary">1 Item | ₹150</span>
+    <span>VIEW CART 🛒</span>
+</a>
+
+<div class="toast" id="toast">Added to cart</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    onSnapshot,
+    doc,
+    updateDoc,
+    query,
+    where,
+    limit,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCeVxGr5pIeEqUKAl9mF6g-nZ2Vsc_bXIQ",
+  authDomain: "shri-vaishno-sudh-soya-chaap.firebaseapp.com",
+  projectId: "shri-vaishno-sudh-soya-chaap",
+  storageBucket: "shri-vaishno-sudh-soya-chaap.firebasestorage.app",
+  messagingSenderId: "562440040885",
+  appId: "1:562440040885:web:0c43d41ac598e7ea68e9fc",
+  measurementId: "G-N0SQTPBNC2"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+window.__vaishnoDb = db;
+window.__vaishnoFirestore = { collection, addDoc, getDocs, onSnapshot, doc, updateDoc, query, where, limit, serverTimestamp };
+
+onSnapshot(doc(db, "storeConfig", "main"), (snap) => {
+    if (snap.exists() && typeof window.onStoreConfigUpdate === "function") {
+        window.onStoreConfigUpdate(snap.data());
+    }
+});
+
+onSnapshot(doc(db, "storeConfig", "menu"), (snap) => {
+    if (snap.exists() && typeof window.onLiveMenuUpdate === "function") {
+        window.onLiveMenuUpdate(snap.data());
+    }
+});
+
+if (typeof window.onFirebaseReady === "function") {
+    window.onFirebaseReady();
+}
+</script>
+
+<script>
+const FALLBACK_IMG = "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80";
+const RATE_PER_KM = 40;
+const MIN_DELIVERY_CHARGE = 40;
+const SHOP_COORDS = { lat: 30.1445, lng: 74.1995 };
+const PROFILE_STORAGE_KEY = "vaishnoCustomerProfile";
+
+const FLAVOR_PHOTOS = {
+    tandoori_charred: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80",
+    malai_creamy: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80",
+    haryali_mint: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80",
+    achari_masala: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80",
+    crispy_snack: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+    chilli_veg: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80",
+    lemon_butter: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80",
+    paneer_tikka: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80",
+    cheese_chilli: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+    mushroom_roasted: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80",
+    mushroom_creamy: "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=700&q=80",
+    momos_veg: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=700&q=80",
+    momos_gravy: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80",
+    fries_classic: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80",
+    honey_chilli: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80",
+    spring_roll: "https://images.unsplash.com/photo-1606502973842-f64bc2785fe5?auto=format&fit=crop&w=700&q=80",
+    manchurian: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80",
+    noodles_veg: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=700&q=80",
+    noodles_paneer: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80",
+    platter_mix: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80",
+    gravy_kadai: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80",
+    pineapple: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80",
+    kulcha_bread: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=700&q=80"
+};
+
+const categoryMeta = [
+    { name: "All", img: FLAVOR_PHOTOS.platter_mix },
+    { name: "Chaap", img: FLAVOR_PHOTOS.tandoori_charred },
+    { name: "Paneer", img: FLAVOR_PHOTOS.paneer_tikka },
+    { name: "Mushroom", img: FLAVOR_PHOTOS.mushroom_roasted },
+    { name: "Momos", img: FLAVOR_PHOTOS.momos_veg },
+    { name: "Mix Platter", img: FLAVOR_PHOTOS.platter_mix },
+    { name: "Noodles", img: FLAVOR_PHOTOS.noodles_veg },
+    { name: "Manchurian", img: FLAVOR_PHOTOS.manchurian },
+    { name: "Spring Roll", img: FLAVOR_PHOTOS.spring_roll },
+    { name: "French Fries", img: FLAVOR_PHOTOS.fries_classic },
+    { name: "Pineapple Tikka", img: FLAVOR_PHOTOS.pineapple },
+    { name: "Breads & Specials", img: FLAVOR_PHOTOS.kulcha_bread }
+];
+
+const BESTSELLER_NAMES = new Set([
+    "Malai Chaap (Creamy)",
+    "Afgani Chaap (Medium Creamy)",
+    "Tandoori Chaap (Dry)",
+    "Malai Paneer",
+    "Tandoori Momos",
+    "Honey Chilly Potato",
+    "Peshawri Mix"
+]);
+
+const DEFAULT_MENU = [
+    { name: "Tandoori Chaap (Dry)", category: "Chaap", flavor: "Smoky Clay-Oven Charred", img: FLAVOR_PHOTOS.tandoori_charred, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+    { name: "Malai Chaap (Creamy)", category: "Chaap", flavor: "Rich Creamy & Mild", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Lemon Chaap", category: "Chaap", flavor: "Zesty Citrus & Pepper", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Afgani Chaap (Medium Creamy)", category: "Chaap", flavor: "Silky Cashew & Cream", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Spl. Diet Chaap", category: "Chaap", flavor: "Light Roasted & Zero-Oil", img: FLAVOR_PHOTOS.tandoori_charred, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+    { name: "Masala Creamy Spicy Chaap", category: "Chaap", flavor: "Creamy & Fiery Spices", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Masala Malai Chaap", category: "Chaap", flavor: "Spiced Malai Marinade", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Masala Stuff", category: "Chaap", flavor: "Spiced Paneer-Stuffed", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Afgani Stuff", category: "Chaap", flavor: "Creamy Stuffed Roll", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Achari Chaap", category: "Chaap", flavor: "Tangy Pickle Spices", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Haryali Chaap", category: "Chaap", flavor: "Fresh Mint & Coriander", img: FLAVOR_PHOTOS.haryali_mint, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Simple Fry", category: "Chaap", flavor: "Golden Crispy Fried", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+    { name: "Chilli Chaap (Roasted)", category: "Chaap", flavor: "Hot Roasted Chilli Glaze", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Poodina Chaap", category: "Chaap", flavor: "Cooling Pudina Herb", img: FLAVOR_PHOTOS.haryali_mint, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Irani Chaap", category: "Chaap", flavor: "Royal Saffron & Mild Spice", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 280 }] },
+    { name: "Chilli Garlic (Chaap)", category: "Chaap", flavor: "Bold Roasted Garlic & Chilli", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+    { name: "Butter Lemon (Chaap)", category: "Chaap", flavor: "Velvety Butter & Tangy Lemon", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+    { name: "KFC Chaap", category: "Chaap", flavor: "Extra Crunchy Fried Crust", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Peri Peri Masala Chaap", category: "Chaap", flavor: "Zesty Peri-Peri Seasoning", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Peshawri Chaap", category: "Chaap", flavor: "Aromatic North-West Spices", img: FLAVOR_PHOTOS.tandoori_charred, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Fried Chilli Chaap", category: "Chaap", flavor: "Crispy Tossed in Chilli Sauce", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "KFC Malai Chaap", category: "Chaap", flavor: "Crunchy Crust + Creamy Malai", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 300 }] },
+    { name: "Aaloo Finger", category: "French Fries", flavor: "Classic Salted Golden Fries", img: FLAVOR_PHOTOS.fries_classic, outOfStock: false, options: [{ label: "Half", price: 70 }, { label: "Full", price: 120 }] },
+    { name: "Masala Finger", category: "French Fries", flavor: "Chatpata Desi Masala Fries", img: FLAVOR_PHOTOS.fries_classic, outOfStock: false, options: [{ label: "Half", price: 70 }, { label: "Full", price: 120 }] },
+    { name: "Mix Finger", category: "French Fries", flavor: "Seasoned Crispy Potato Mix", img: FLAVOR_PHOTOS.fries_classic, outOfStock: false, options: [{ label: "Half", price: 70 }, { label: "Full", price: 120 }] },
+    { name: "Honey Chilly Potato", category: "French Fries", flavor: "Sweet & Spicy Sesame Glaze", img: FLAVOR_PHOTOS.honey_chilli, outOfStock: false, options: [{ label: "Half", price: 100 }, { label: "Full", price: 160 }] },
+    { name: "Peri-Peri Masala Fries", category: "French Fries", flavor: "Fiery Peri-Peri Dust", img: FLAVOR_PHOTOS.fries_classic, outOfStock: false, options: [{ label: "Half", price: 80 }, { label: "Full", price: 130 }] },
+    { name: "KFC Finger", category: "French Fries", flavor: "Crunchy Coated Potato Strips", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 100 }, { label: "Full", price: 160 }] },
+    { name: "Tandoori Paneer (Dry)", category: "Paneer", flavor: "Smoky Chargrilled Cottage Cheese", img: FLAVOR_PHOTOS.paneer_tikka, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+    { name: "Lemon Paneer", category: "Paneer", flavor: "Tangy Lemon & Herb Tikka", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Spl. Diet Paneer", category: "Paneer", flavor: "Light Grilled Protein Tikka", img: FLAVOR_PHOTOS.paneer_tikka, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+    { name: "Afgani Medium Creamy Paneer", category: "Paneer", flavor: "Soft & Creamy White Marinade", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Haryali Paneer", category: "Paneer", flavor: "Green Mint & Coriander Tikka", img: FLAVOR_PHOTOS.haryali_mint, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Achari Paneer", category: "Paneer", flavor: "Tangy Pickled Masala Tikka", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Masala Creamy Spicy Paneer", category: "Paneer", flavor: "Creamy & Spicy Red Tikka", img: FLAVOR_PHOTOS.paneer_tikka, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Malai Paneer", category: "Paneer", flavor: "Melt-in-Mouth Creamy Cubes", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Cheese Chilly", category: "Paneer", flavor: "Wok-Tossed Peppers & Chilli Sauce", img: FLAVOR_PHOTOS.cheese_chilli, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Cheese Finger", category: "Paneer", flavor: "Golden Crispy Paneer Fingers", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Chilli Roasted Paneer", category: "Paneer", flavor: "Spicy Tandoor-Roasted Paneer", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Butter Lemon Paneer", category: "Paneer", flavor: "Buttery Citrus Glaze", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+    { name: "Irani Paneer", category: "Paneer", flavor: "Rich Royal Creamy Style", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 280 }] },
+    { name: "KFC Paneer", category: "Paneer", flavor: "Crunchy Golden Crumb Paneer", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Peri Peri Masala Paneer", category: "Paneer", flavor: "Spicy Peri-Peri Paneer Tikka", img: FLAVOR_PHOTOS.paneer_tikka, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Peshawri Paneer", category: "Paneer", flavor: "Traditional Peshawri Spices", img: FLAVOR_PHOTOS.paneer_tikka, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Masala Malai Paneer", category: "Paneer", flavor: "Creamy Spiced Paneer", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Chilli Garlic Paneer", category: "Paneer", flavor: "Garlic-Infused Chilli Paneer", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+    { name: "Peshawri Mix", category: "Mix Platter", flavor: "Assorted Chaap, Paneer & Mushroom", img: FLAVOR_PHOTOS.platter_mix, outOfStock: false, options: [{ label: "Half", price: 170 }, { label: "Full", price: 250 }] },
+    { name: "Mix Malai", category: "Mix Platter", flavor: "Creamy Assorted Tikka Platter", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Mix Achari", category: "Mix Platter", flavor: "Tangy Achari Assortment", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Mix Masala", category: "Mix Platter", flavor: "Spicy Masala Trio Platter", img: FLAVOR_PHOTOS.platter_mix, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Mix Afgani (Dry)", category: "Mix Platter", flavor: "Dry Roasted Afgani Mix", img: FLAVOR_PHOTOS.platter_mix, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+    { name: "Mix Afgani", category: "Mix Platter", flavor: "Creamy Afgani Trio Platter", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Kadai Gravy Chaap", category: "Mix Platter", flavor: "Rich Tomato-Capsicum Kadai Gravy", img: FLAVOR_PHOTOS.gravy_kadai, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Kadai Gravy Paneer", category: "Mix Platter", flavor: "Paneer in Spiced Kadai Gravy", img: FLAVOR_PHOTOS.gravy_kadai, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Kadai Gravy Mushroom", category: "Mix Platter", flavor: "Mushrooms in Rich Kadai Masala", img: FLAVOR_PHOTOS.gravy_kadai, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Mix Gravy Platter", category: "Mix Platter", flavor: "Assorted Tikkas in Rich Gravy", img: FLAVOR_PHOTOS.gravy_kadai, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "KFC Mix Platter", category: "Mix Platter", flavor: "Crunchy Fried Mix Basket", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Tandoori Dry Mix", category: "Mix Platter", flavor: "Smoky Dry Tandoori Assortment", img: FLAVOR_PHOTOS.platter_mix, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+    { name: "Irani Mix", category: "Mix Platter", flavor: "Royal Irani Creamy Assortment", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 280 }] },
+    { name: "KFC Spring Roll", category: "Spring Roll", flavor: "Extra Crunchy Coated Roll", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half (1 Pc.)", price: 50 }, { label: "Full (2 Pcs.)", price: 100 }] },
+    { name: "Spring Roll", category: "Spring Roll", flavor: "Classic Crispy Veggie Roll", img: FLAVOR_PHOTOS.spring_roll, outOfStock: false, options: [{ label: "Half (2 Pcs.)", price: 70 }, { label: "Full (3 Pcs.)", price: 100 }] },
+    { name: "Malai Spring Roll", category: "Spring Roll", flavor: "Tossed in Creamy Malai Sauce", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half (1 Pc.)", price: 80 }, { label: "Full (2 Pcs.)", price: 150 }] },
+    { name: "Tandoori Spring Roll", category: "Spring Roll", flavor: "Smoky Tandoori Spiced Roll", img: FLAVOR_PHOTOS.tandoori_charred, outOfStock: false, options: [{ label: "Half (1 Pc.)", price: 50 }, { label: "Full (2 Pcs.)", price: 100 }] },
+    { name: "Manchurian Dry", category: "Manchurian", flavor: "Crispy Veg Balls in Garlic-Soy Toss", img: FLAVOR_PHOTOS.manchurian, outOfStock: false, options: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+    { name: "Gravy Manchurian", category: "Manchurian", flavor: "Rich Indo-Chinese Manchurian Gravy", img: FLAVOR_PHOTOS.manchurian, outOfStock: false, options: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+    { name: "Manchurian Noodle Gravy", category: "Manchurian", flavor: "Pure Veg Manchurian & Noodles Gravy", img: FLAVOR_PHOTOS.noodles_veg, outOfStock: false, options: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+    { name: "Mix Noodles", category: "Noodles", flavor: "Pure Veg Veggies & Paneer Wok Noodles", img: FLAVOR_PHOTOS.noodles_veg, outOfStock: false, options: [{ label: "Half", price: 80 }, { label: "Full", price: 120 }] },
+    { name: "Hakka Noodles", category: "Noodles", flavor: "Classic Veg Street Hakka Noodles", img: FLAVOR_PHOTOS.noodles_veg, outOfStock: false, options: [{ label: "Half", price: 50 }, { label: "Full", price: 80 }] },
+    { name: "Veg Noodles", category: "Noodles", flavor: "Crisp Garden Veggies & Soy Toss", img: FLAVOR_PHOTOS.noodles_veg, outOfStock: false, options: [{ label: "Half", price: 50 }, { label: "Full", price: 80 }] },
+    { name: "Paneer Noodles", category: "Noodles", flavor: "Soft Paneer Cubes & Veg Noodles", img: FLAVOR_PHOTOS.noodles_paneer, outOfStock: false, options: [{ label: "Half", price: 80 }, { label: "Full", price: 120 }] },
+    { name: "Pineapple Tikka", category: "Pineapple Tikka", flavor: "Caramelized Sweet & Smoky Pineapple", img: FLAVOR_PHOTOS.pineapple, outOfStock: false, options: [{ label: "Dry", price: 100 }, { label: "Creamy", price: 120 }] },
+    { name: "Special Diet Tikka (Chaap Paneer Mushroom)", category: "Breads & Specials", flavor: "Healthy Trio Roasted Platter", img: FLAVOR_PHOTOS.platter_mix, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Butter Kulcha Bread", category: "Breads & Specials", flavor: "Soft Tandoori Kulcha with Butter", img: FLAVOR_PHOTOS.kulcha_bread, outOfStock: false, options: [{ label: "Per Piece", price: 15 }] },
+    { name: "Tandoori Mushroom (Dry)", category: "Mushroom", flavor: "Chargrilled Button Mushrooms", img: FLAVOR_PHOTOS.mushroom_roasted, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+    { name: "Masala Creamy Spicy Mushroom", category: "Mushroom", flavor: "Spicy & Creamy Masala Coat", img: FLAVOR_PHOTOS.mushroom_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Malai Mushroom (Light Creamy)", category: "Mushroom", flavor: "Delicate Creamy Herb Glaze", img: FLAVOR_PHOTOS.mushroom_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Lemon Mushroom", category: "Mushroom", flavor: "Zesty Lemon & Black Pepper", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Spl. Diet Mushroom", category: "Mushroom", flavor: "Lightly Spiced Oil-Free Roast", img: FLAVOR_PHOTOS.mushroom_roasted, outOfStock: false, options: [{ label: "Half", price: 130 }, { label: "Full", price: 200 }] },
+    { name: "Afgani Mushroom Medium Masala", category: "Mushroom", flavor: "Creamy Mild Afgani Spices", img: FLAVOR_PHOTOS.mushroom_creamy, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Chilli Mushroom (Roasted)", category: "Mushroom", flavor: "Fiery Tandoor-Roasted Chilli", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Achari Mushroom", category: "Mushroom", flavor: "Tangy Pickle-Spiced Mushrooms", img: FLAVOR_PHOTOS.achari_masala, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Haryali Mushroom", category: "Mushroom", flavor: "Fresh Green Mint Marinade", img: FLAVOR_PHOTOS.haryali_mint, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Chilli Garlic (Mushroom)", category: "Mushroom", flavor: "Savory Garlic & Red Chilli", img: FLAVOR_PHOTOS.chilli_veg, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+    { name: "Butter Lemon (Mushroom)", category: "Mushroom", flavor: "Golden Butter & Fresh Lemon", img: FLAVOR_PHOTOS.lemon_butter, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 220 }] },
+    { name: "KFC Mushroom", category: "Mushroom", flavor: "Crispy Crunchy Fried Mushrooms", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Duplex Mushroom", category: "Mushroom", flavor: "Stuffed Cheese & Masala Duplex", img: FLAVOR_PHOTOS.mushroom_roasted, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 300 }] },
+    { name: "Irani Mushroom", category: "Mushroom", flavor: "Royal Creamy Irani Style", img: FLAVOR_PHOTOS.mushroom_creamy, outOfStock: false, options: [{ label: "Half", price: 180 }, { label: "Full", price: 280 }] },
+    { name: "Peri Peri Masala Mushroom", category: "Mushroom", flavor: "Zesty Peri-Peri Spiced Roast", img: FLAVOR_PHOTOS.mushroom_roasted, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Peshawri Mushroom", category: "Mushroom", flavor: "Aromatic Peshawri Spice Blend", img: FLAVOR_PHOTOS.mushroom_roasted, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Cheese Chilli Mushroom (Fry)", category: "Mushroom", flavor: "Crispy Mushroom & Cheese Chilli Toss", img: FLAVOR_PHOTOS.cheese_chilli, outOfStock: false, options: [{ label: "Half", price: 150 }, { label: "Full", price: 250 }] },
+    { name: "Tandoori Momos", category: "Momos", flavor: "Smoky Charred Veg Dumplings + Chutney", img: FLAVOR_PHOTOS.momos_veg, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 60 }, { label: "Full (10 Pcs.)", price: 100 }] },
+    { name: "Fry Momos", category: "Momos", flavor: "Golden Crispy Fried Veg Dumplings", img: FLAVOR_PHOTOS.momos_veg, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 50 }, { label: "Full (10 Pcs.)", price: 80 }] },
+    { name: "Gravy Momos Kadhai", category: "Momos", flavor: "Veg Momos in Rich Kadhai Gravy", img: FLAVOR_PHOTOS.momos_gravy, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 100 }, { label: "Full (10 Pcs.)", price: 160 }] },
+    { name: "Tandoori Malai Momos", category: "Momos", flavor: "Creamy Malai & Tandoori Veg Momos", img: FLAVOR_PHOTOS.malai_creamy, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 100 }, { label: "Full (10 Pcs.)", price: 160 }] },
+    { name: "KFC Momos", category: "Momos", flavor: "Extra Crunchy Kurkure-Style Veg Momos", img: FLAVOR_PHOTOS.crispy_snack, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 60 }, { label: "Full (10 Pcs.)", price: 100 }] },
+    { name: "Masala Momos", category: "Momos", flavor: "Tossed in Spicy Chatpata Veg Masala", img: FLAVOR_PHOTOS.momos_gravy, outOfStock: false, options: [{ label: "Half (6 Pcs.)", price: 100 }, { label: "Full (10 Pcs.)", price: 160 }] }
+];
+
+let menu = [...DEFAULT_MENU];
+let storeConfig = {
+    isOnline: true,
+    openTime: "16:00",
+    closeTime: "22:00",
+    closedToday: false,
+    statusNote: ""
+};
+
+let cart = [];
+let activeCategory = "All";
+let quickFilter = "all";
+let searchQuery = "";
+let gpsMapLink = "";
+let detectedGpsKm = null;
+let isSubmittingOrder = false;
+let customerProfile = null;
+let customerOrders = [];
+
+function escapeHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function formatTime12h(hhmm) {
+    const [hStr, mStr] = String(hhmm || "16:00").split(":");
+    let h = parseInt(hStr, 10);
+    const m = parseInt(mStr, 10) || 0;
+    if (isNaN(h)) return hhmm;
+    const suffix = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return `${h}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+function isShopCurrentlyOpen() {
+    if (storeConfig.closedToday || storeConfig.isOnline === false) return false;
+    return true;
+}
+
+function syncStoreUI() {
+    const openNow = isShopCurrentlyOpen();
+    const timingText = `${formatTime12h(storeConfig.openTime)} – ${formatTime12h(storeConfig.closeTime)}`;
+    const statusChip = document.getElementById("liveStoreStatusChip");
+    const timingChip = document.getElementById("liveTimingChip");
+    const outletHours = document.getElementById("outletHoursText");
+    const banner = document.getElementById("offlineBanner");
+    const bannerText = document.getElementById("offlineBannerText");
+    const placeBtn = document.getElementById("placeOrderBtn");
+
+    if (timingChip) timingChip.textContent = `🕒 25–35 mins • Open ${timingText}`;
+    if (outletHours) outletHours.textContent = `Open Daily: ${timingText}`;
+
+    if (openNow) {
+        if (statusChip) {
+            statusChip.className = "meta-chip status-open";
+            statusChip.textContent = "● OPEN FOR ORDERS";
+        }
+        if (banner) banner.style.display = "none";
+        if (placeBtn) placeBtn.disabled = false;
+    } else {
+        if (statusChip) {
+            statusChip.className = "meta-chip status-closed";
+            statusChip.textContent = "● SHOP OFFLINE / CLOSED";
+        }
+        if (banner && bannerText) {
+            banner.style.display = "block";
+            bannerText.textContent = storeConfig.statusNote
+                ? `${storeConfig.statusNote} (Timing: ${timingText})`
+                : `Restaurant abhi band/offline hai. Timing: ${timingText}.`;
+        }
+        if (placeBtn) placeBtn.disabled = true;
+    }
+    renderMenu();
+}
+
+window.onStoreConfigUpdate = (data) => {
+    storeConfig = { ...storeConfig, ...data };
+    syncStoreUI();
+};
+
+window.onLiveMenuUpdate = (data) => {
+    if (Array.isArray(data.items) && data.items.length) {
+        menu = data.items;
+        renderMenu();
+    }
+};
+
+function loadSavedProfile() {
+    try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.name && parsed.phone) return parsed;
+    } catch (_) {}
+    return null;
+}
+
+function saveCustomerProfile(name, phone) {
+    const cleanPhone = String(phone || "").replace(/\D/g, "");
+    const profile = { name: String(name || "").trim(), phone: cleanPhone };
+    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+    customerProfile = profile;
+    updateAccountUI();
+}
+
+function updateAccountUI() {
+    const accBtn = document.getElementById("accountHeaderBtn");
+    const checkoutAcc = document.getElementById("checkoutAccountSummary");
+    const subEl = document.getElementById("yourOrdersSubtitle");
+
+    if (customerProfile && customerProfile.name && customerProfile.phone) {
+        accBtn.textContent = `👤 ${customerProfile.name}`;
+        checkoutAcc.textContent = `${customerProfile.name} (${customerProfile.phone})`;
+        subEl.textContent = `Logged in as ${customerProfile.name} (${customerProfile.phone}). Jab tak order receive na ho, yahan safe rahega.`;
+    } else {
+        accBtn.textContent = "Sign In";
+        checkoutAcc.textContent = "Sign In Required";
+        subEl.textContent = "Apne mobile number se sign in karein taaki aapke saare active aur past orders yahan dikhein.";
+    }
+}
+
+function openSignInModal() {
+    if (customerProfile) {
+        document.getElementById("authNameInput").value = customerProfile.name || "";
+        document.getElementById("authPhoneInput").value = customerProfile.phone || "";
+    }
+    document.getElementById("signInBackdrop").classList.add("open");
+}
+
+function closeSignInModal() {
+    document.getElementById("signInBackdrop").classList.remove("open");
+}
+
+function handleQuickSignIn(event) {
+    event.preventDefault();
+    const nameVal = (document.getElementById("authNameInput").value || "").trim();
+    const phoneVal = (document.getElementById("authPhoneInput").value || "").replace(/\D/g, "");
+
+    if (!nameVal || phoneVal.length < 10) {
+        showToast("Sahi naam aur kam se kam 10-digit mobile number daalein.");
+        return;
+    }
+
+    saveCustomerProfile(nameVal, phoneVal);
+    closeSignInModal();
+    showToast(`Welcome ${nameVal}! Account auto-login set.`);
+    refreshCustomerOrders();
+}
+
+function scrollToYourOrders() {
+    if (!customerProfile) {
+        openSignInModal();
+        return;
+    }
+    refreshCustomerOrders();
+    document.getElementById("your-orders-section").scrollIntoView({ behavior: "smooth" });
+}
+
+function renderActiveOrderBanner(orders) {
+    const banner = document.getElementById("activeOrderBanner");
+    const activeList = orders.filter(o => (o.status || "New") !== "Delivered");
+    document.getElementById("yourOrdersCountBadge").textContent = activeList.length || orders.length;
+
+    if (!activeList.length) {
+        banner.style.display = "none";
+        return;
+    }
+
+    const topOrder = activeList[0];
+    const shortCode = topOrder.id.slice(-6).toUpperCase();
+    banner.style.display = "flex";
+    document.getElementById("activeBannerTitle").textContent =
+        `Active Order #${shortCode} • ₹${Number(topOrder.totalAmount) || 0}`;
+    document.getElementById("activeBannerSub").textContent =
+        `Status: ${topOrder.status || "New"} — Receive hone tak order yahan safe rahega.`;
+    document.getElementById("activeBannerLink").href = `track.html?orderId=${encodeURIComponent(topOrder.id)}`;
+}
+
+function renderCustomerOrdersList() {
+    const listEl = document.getElementById("customerOrdersList");
+    if (!customerProfile || !customerProfile.phone) {
+        listEl.innerHTML = `
+            <div style="padding:18px;background:#f8f9fb;border-radius:14px;margin-top:12px;text-align:center;">
+                <p style="font-size:13.5px;color:var(--text-sub);margin-bottom:10px;">
+                    Apne orders dekhne ke liye naam aur mobile number se sign in karein.
+                </p>
+                <button type="button" class="gps-pill-btn" onclick="openSignInModal()">Sign In Now</button>
+            </div>
+        `;
+        return;
+    }
+
+    if (!customerOrders.length) {
+        listEl.innerHTML = `<p style="margin-top:12px;font-size:13.5px;color:var(--text-muted);">Is mobile number par abhi koi order nahi mila.</p>`;
+        return;
+    }
+
+    listEl.innerHTML = customerOrders.map(ord => {
+        const status = ord.status || "New";
+        const isDelivered = status === "Delivered";
+        const isOos = status === "Out of Stock";
+        const shortCode = ord.id.slice(-6).toUpperCase();
+        const itemsText = Array.isArray(ord.items)
+            ? ord.items.map(it => `${escapeHtml(it.name)} × ${Number(it.qty) || 1}`).join(", ")
+            : "";
+
+        const pillClass = isDelivered ? "delivered" : (isOos ? "oos" : "");
+
+        return `
+            <div class="customer-order-card ${isDelivered ? "" : "active-order"} ${isOos ? "has-oos-req" : ""}">
+                <div class="cust-order-top">
+                    <div>
+                        <strong style="font-size:15px;">Order #${escapeHtml(shortCode)}</strong>
+                        <div style="font-size:12px;color:var(--text-muted);">Total: ₹${Number(ord.totalAmount) || 0} • ${isDelivered ? "Order Received" : "Saved Until Delivered"}</div>
+                    </div>
+                    <span class="status-pill ${pillClass}">${escapeHtml(status)}</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-sub);margin-top:8px;">${itemsText}</div>
+
+                ${isOos ? `
+                    <div class="oos-request-box">
+                        <strong>⚠️ Restaurant Out-of-Stock Request:</strong>
+                        <p style="margin-top:4px;">${escapeHtml(ord.outOfStockMessage || "Aapki order ki hui item restaurant par khatam ho gayi hai. Please is item ko cut karein ya koi aur item add karke update karein.")}</p>
+                        <div class="oos-btn-row">
+                            <button type="button" class="btn-oos-cut" onclick="cutOutOfStockItem('${escapeHtml(ord.id)}')">✂ Cut Out-of-Stock Item & Update</button>
+                            <button type="button" class="btn-oos-replace" onclick="replaceOutOfStockFromCart('${escapeHtml(ord.id)}')">➕ Add Replacement Item from Cart</button>
+                        </div>
+                    </div>
+                ` : ""}
+
+                <div class="cust-order-actions">
+                    <a href="track.html?orderId=${encodeURIComponent(ord.id)}" class="btn-track-mini">
+                        🛵 Track & Rider Map
+                    </a>
+                    ${!isDelivered ? `
+                        <button type="button" class="btn-receive-order" onclick="markOrderReceivedByCustomer('${escapeHtml(ord.id)}')">
+                            ✔ Order Received
+                        </button>
+                    ` : ""}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+async function cutOutOfStockItem(orderId) {
+    if (!window.__vaishnoDb || !window.__vaishnoFirestore || !orderId) return;
+    const ord = customerOrders.find(o => o.id === orderId);
+    if (!ord) return;
+    try {
+        const { doc, updateDoc, serverTimestamp } = window.__vaishnoFirestore;
+        const oosNames = (ord.outOfStockItems || []).map(x => String(x).toLowerCase());
+        const remaining = (ord.items || []).filter(it => !oosNames.some(n => String(it.name || "").toLowerCase().includes(n)));
+        const newSub = remaining.reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 1), 0);
+        const delCharge = Number(ord.deliveryCharge) || 0;
+        await updateDoc(doc(window.__vaishnoDb, "orders", orderId), {
+            items: remaining,
+            subtotal: newSub,
+            totalAmount: newSub + (remaining.length ? delCharge : 0),
+            status: remaining.length ? "Preparing" : "New",
+            customerUpdatedAt: serverTimestamp()
+        });
+        showToast("Out-of-stock item cut & order updated!");
+        await refreshCustomerOrders();
+    } catch (err) {
+        console.error(err);
+        showToast("Order update karne mein error aaya.");
+    }
+}
+
+async function replaceOutOfStockFromCart(orderId) {
+    if (!cart.length) {
+        showToast("Pehle menu se replacement item cart mein add karein.");
+        return;
+    }
+    if (!window.__vaishnoDb || !window.__vaishnoFirestore || !orderId) return;
+    const ord = customerOrders.find(o => o.id === orderId);
+    if (!ord) return;
+    try {
+        const { doc, updateDoc, serverTimestamp } = window.__vaishnoFirestore;
+        const oosNames = (ord.outOfStockItems || []).map(x => String(x).toLowerCase());
+        const kept = (ord.items || []).filter(it => !oosNames.some(n => String(it.name || "").toLowerCase().includes(n)));
+        const cartFormatted = cart.map(c => ({ name: `${c.name} (${c.size})`, price: c.price, qty: c.qty }));
+        const merged = [...kept, ...cartFormatted];
+        const newSub = merged.reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 1), 0);
+        const delCharge = Number(ord.deliveryCharge) || 0;
+        await updateDoc(doc(window.__vaishnoDb, "orders", orderId), {
+            items: merged,
+            subtotal: newSub,
+            totalAmount: newSub + delCharge,
+            status: "Preparing",
+            customerUpdatedAt: serverTimestamp()
+        });
+        cart = [];
+        showCart();
+        showToast("Replacement item added & order updated!");
+        await refreshCustomerOrders();
+    } catch (err) {
+        console.error(err);
+        showToast("Replacement add karne mein error aaya.");
+    }
+}
+
+async function markOrderReceivedByCustomer(orderId) {
+    if (!window.__vaishnoDb || !window.__vaishnoFirestore || !orderId) return;
+    try {
+        const { doc, updateDoc } = window.__vaishnoFirestore;
+        await updateDoc(doc(window.__vaishnoDb, "orders", orderId), { status: "Delivered" });
+        showToast("Order mark as Delivered!");
+        await refreshCustomerOrders();
+    } catch (err) {
+        console.error(err);
+        showToast("Status update karne mein error aaya.");
+    }
+}
+
+async function refreshCustomerOrders() {
+    if (!customerProfile || !customerProfile.phone || !window.__vaishnoDb || !window.__vaishnoFirestore) {
+        renderCustomerOrdersList();
+        return;
+    }
+
+    try {
+        const { collection, getDocs, query, where, limit } = window.__vaishnoFirestore;
+        const q = query(
+            collection(window.__vaishnoDb, "orders"),
+            where("customerPhone", "==", customerProfile.phone),
+            limit(30)
+        );
+        const snap = await getDocs(q);
+        customerOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderActiveOrderBanner(customerOrders);
+        renderCustomerOrdersList();
+    } catch (err) {
+        console.error("Load customer orders error:", err);
+    }
+}
+
+function renderMindCarousel() {
+    document.getElementById("mindCarousel").innerHTML = categoryMeta.map(cat => `
+        <div class="mind-item ${cat.name === activeCategory ? 'active' : ''}" onclick="selectCategory('${cat.name}')">
+            <div class="mind-img-ring">
+                <img src="${cat.img}" alt="${cat.name}" onerror="this.src='${FALLBACK_IMG}'">
+            </div>
+            <span>${cat.name}</span>
+        </div>
+    `).join("");
+}
+
+function renderCategoryPills() {
+    document.getElementById("categoryPills").innerHTML = categoryMeta.map(cat => `
+        <button
+            type="button"
+            class="filter-pill ${cat.name === activeCategory ? 'active' : ''}"
+            onclick="selectCategory('${cat.name}')">
+            ${cat.name}
+        </button>
+    `).join("");
+}
+
+function selectCategory(cat) {
+    activeCategory = cat;
+    renderMenu();
+}
+
+function setQuickFilter(mode) {
+    quickFilter = mode;
+    document.getElementById("chipAll").classList.toggle("active", mode === "all");
+    document.getElementById("chipBestseller").classList.toggle("active", mode === "bestseller");
+    document.getElementById("chipDiet").classList.toggle("active", mode === "diet");
+    renderMenu();
+}
+
+function onSearchInput() {
+    searchQuery = (document.getElementById("menuSearchInput").value || "").trim().toLowerCase();
+    renderMenu();
+}
+
+function renderMenu() {
+    renderMindCarousel();
+    renderCategoryPills();
+
+    const shopOpen = isShopCurrentlyOpen();
+
+    const filtered = menu
+        .map((item, index) => ({ ...item, index }))
+        .filter(item => {
+            const matchesCat = activeCategory === "All" || item.category === activeCategory;
+            const matchesQuick =
+                quickFilter === "all" ||
+                (quickFilter === "bestseller" && BESTSELLER_NAMES.has(item.name)) ||
+                (quickFilter === "diet" && /diet|roasted|tandoori/i.test(`${item.name} ${item.flavor || ""}`));
+            const matchesSearch = !searchQuery ||
+                item.name.toLowerCase().includes(searchQuery) ||
+                (item.category || "").toLowerCase().includes(searchQuery) ||
+                (item.flavor || "").toLowerCase().includes(searchQuery);
+            return matchesCat && matchesQuick && matchesSearch;
+        });
+
+    let headingText = activeCategory === "All" ? "Recommended & Full Menu" : activeCategory;
+    if (quickFilter === "bestseller") headingText = "🔥 Bestselling Dishes";
+    else if (quickFilter === "diet") headingText = "🥗 Diet & Roasted Picks";
+    if (searchQuery) headingText = `Search Results for "${searchQuery}"`;
+
+    document.getElementById("activeMenuHeading").textContent = headingText;
+    document.getElementById("dishCountLabel").textContent = `${filtered.length} items`;
+
+    const container = document.getElementById("menuListContainer");
+    if (!filtered.length) {
+        container.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-muted);font-weight:600;">Koi dish nahi mili. Dusra filter ya naam try karein.</div>`;
+        return;
+    }
+
+    container.innerHTML = filtered.map(item => {
+        const optsList = Array.isArray(item.options) && item.options.length ? item.options : [{ label: "Standard", price: 100 }];
+        const firstOpt = optsList[0];
+        const priceSummary = optsList.map(o => `${o.label} ₹${o.price}`).join(" • ");
+        const isBest = BESTSELLER_NAMES.has(item.name);
+        const isOos = Boolean(item.outOfStock);
+        const disabled = !shopOpen || isOos;
+
+        return `
+            <div class="swiggy-dish-row ${isOos ? "is-oos" : ""}">
+                <div class="dish-left">
+                    <div class="dish-meta-top">
+                        <span class="veg-mark" title="100% Pure Veg"></span>
+                        ${isBest ? `<span class="bestseller-badge">★ BESTSELLER</span>` : ""}
+                        ${isOos ? `<span class="oos-tag">🚫 OUT OF STOCK</span>` : ""}
+                        <span class="dish-cat-label">${escapeHtml(item.category || "Special")}</span>
+                    </div>
+                    <h4>${escapeHtml(item.name)}</h4>
+                    <div class="dish-price-tag">₹${Number(firstOpt.price) || 0} <span style="font-size:12px;font-weight:500;color:var(--text-muted);">(${escapeHtml(priceSummary)})</span></div>
+                    <div class="dish-desc">${escapeHtml(item.flavor || "Freshly prepared with pure vegetarian ingredients")}</div>
+                    <select class="portion-select" id="size${item.index}" ${disabled ? "disabled" : ""}>
+                        ${optsList.map((opt, idx) => `<option value="${idx}">${escapeHtml(opt.label)} — ₹${Number(opt.price) || 0}</option>`).join("")}
+                    </select>
+                </div>
+
+                <div class="dish-right">
+                    <img class="dish-photo" src="${escapeHtml(item.img || FALLBACK_IMG)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'">
+                    <button type="button" class="swiggy-add-btn" ${disabled ? "disabled" : ""} onclick="addToCart(${item.index})">
+                        ${isOos ? "OOS" : "ADD +"}
+                    </button>
+                    <div class="customisable-hint">${optsList.length > 1 ? "Half / Full options" : "Single portion"}</div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2000);
+}
+
+function addToCart(index) {
+    if (!isShopCurrentlyOpen()) {
+        showToast("Restaurant abhi offline/band hai.");
+        return;
+    }
+    const item = menu[index];
+    if (!item || item.outOfStock) {
+        showToast("Yeh item abhi out of stock hai.");
+        return;
+    }
+    const optIndex = parseInt(document.getElementById("size" + index).value, 10) || 0;
+    const chosen = item.options[optIndex];
+    if (!chosen) return;
+
+    const existing = cart.find(c => c.name === item.name && c.size === chosen.label);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ name: item.name, size: chosen.label, price: Number(chosen.price) || 0, qty: 1 });
+    }
+
+    showCart();
+    showToast(`${item.name} (${chosen.label}) added!`);
+}
+
+function updateQty(index, delta) {
+    cart[index].qty += delta;
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+    }
+    showCart();
+}
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+    const toRad = deg => (deg * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return Math.round(R * c * 10) / 10;
+}
+
+function syncDeliveryFromText(rawText) {
+    const match = rawText.match(/(\d+(?:\.\d+)?)\s*(?:km|kms|k\.m)/i);
+    if (match) {
+        const parsedKm = parseFloat(match[1]);
+        if (!isNaN(parsedKm) && parsedKm > 0) {
+            const selectEl = document.getElementById("deliveryKmSelect");
+            const customRow = document.getElementById("customKmRow");
+            const customInput = document.getElementById("customKmInput");
+            const matchingOption = [...selectEl.options].find(opt => parseFloat(opt.value) === parsedKm);
+            if (matchingOption) {
+                selectEl.value = matchingOption.value;
+                customRow.style.display = "none";
+            } else {
+                selectEl.value = "custom";
+                customRow.style.display = "block";
+                customInput.value = parsedKm;
+            }
+        }
+    }
+}
+
+function onCustomerLocationInput() {
+    const inputEl = document.getElementById("customerLocationInput");
+    const statusEl = document.getElementById("locationStatus");
+    const val = inputEl.value.trim();
+
+    if (val) {
+        inputEl.classList.remove("error-field");
+        statusEl.classList.remove("error-text");
+        statusEl.classList.add("ok-text");
+        syncDeliveryFromText(val);
+        statusEl.textContent = "Delivery address saved. Delivery fee updated.";
+    } else if (gpsMapLink) {
+        inputEl.classList.remove("error-field");
+        statusEl.classList.remove("error-text");
+        statusEl.classList.add("ok-text");
+        statusEl.textContent = `GPS Location attached: ${gpsMapLink}`;
+    } else {
+        statusEl.classList.remove("ok-text");
+        statusEl.classList.add("error-text");
+        statusEl.textContent = "Address ya GPS location daalne ke baad hi order confirm hoga.";
+    }
+    showCart();
+}
+
+function onKmDropdownChange() {
+    const selectVal = document.getElementById("deliveryKmSelect").value;
+    const customRow = document.getElementById("customKmRow");
+    customRow.style.display = selectVal === "custom" ? "block" : "none";
+    showCart();
+}
+
+function getSelectedDistanceKm() {
+    const selectVal = document.getElementById("deliveryKmSelect").value;
+    if (selectVal === "custom") {
+        const val = parseFloat(document.getElementById("customKmInput").value);
+        return isNaN(val) || val <= 0 ? 0.5 : val;
+    }
+    const num = parseFloat(selectVal);
+    return isNaN(num) || num <= 0 ? 0.5 : num;
+}
+
+function getDeliveryCharge(distanceKm) {
+    if (cart.length === 0) return 0;
+    const effectiveKm = distanceKm > 0 ? distanceKm : 0.5;
+    const exactAmount = Math.round(effectiveKm * RATE_PER_KM);
+    return Math.max(MIN_DELIVERY_CHARGE, exactAmount);
+}
+
+function fetchCustomerLocation() {
+    const statusEl = document.getElementById("locationStatus");
+    const inputEl = document.getElementById("customerLocationInput");
+
+    if (!navigator.geolocation) {
+        statusEl.classList.remove("ok-text");
+        statusEl.classList.add("error-text");
+        statusEl.textContent = "GPS supported nahi hai. Kripya apna address type karein.";
+        return;
+    }
+
+    statusEl.classList.remove("error-text", "ok-text");
+    statusEl.textContent = "Location detect ho rahi hai...";
+    navigator.geolocation.getCurrentPosition(
+        (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            gpsMapLink = `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+            detectedGpsKm = haversineKm(SHOP_COORDS.lat, SHOP_COORDS.lng, lat, lng);
+            if (detectedGpsKm < 0.5) detectedGpsKm = 0.5;
+
+            const selectEl = document.getElementById("deliveryKmSelect");
+            const customRow = document.getElementById("customKmRow");
+            const customInput = document.getElementById("customKmInput");
+            const matchingOption = [...selectEl.options].find(opt => parseFloat(opt.value) === detectedGpsKm);
+            if (matchingOption) {
+                selectEl.value = matchingOption.value;
+                customRow.style.display = "none";
+            } else {
+                selectEl.value = "custom";
+                customRow.style.display = "block";
+                customInput.value = detectedGpsKm;
+            }
+
+            if (!inputEl.value.trim()) {
+                inputEl.value = `GPS Location (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+            }
+            inputEl.classList.remove("error-field");
+            statusEl.classList.remove("error-text");
+            statusEl.classList.add("ok-text");
+            statusEl.textContent = `GPS distance ~${detectedGpsKm} km detected!`;
+            showCart();
+            showToast(`GPS distance ${detectedGpsKm} km set!`);
+        },
+        () => {
+            statusEl.classList.remove("ok-text");
+            statusEl.classList.add("error-text");
+            statusEl.textContent = "Location permission nahi mili. Kripya apna address type karein.";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+    );
+}
+
+function showCart() {
+    const cartElement = document.getElementById("cartItems");
+    const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("navCartCount").textContent = totalCount;
+
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const floatingBar = document.getElementById("floatingCartBar");
+
+    if (cart.length === 0) {
+        cartElement.innerHTML = `
+            <div style="padding:24px;text-align:center;background:#f8f9fb;border-radius:14px;border:1px dashed #d4d5d9;">
+                <strong style="display:block;font-size:15px;color:var(--text-main);">Your cart is empty</strong>
+                <span style="font-size:13px;color:var(--text-muted);">Menu se ADD + daba kar apni pasandida dishes chunein.</span>
+            </div>
+        `;
+        floatingBar.style.display = "none";
+    } else {
+        cartElement.innerHTML = cart.map((item, index) => `
+            <div class="cart-item-row">
+                <div class="cart-item-title">
+                    <span class="veg-mark" style="margin-top:3px;"></span>
+                    <div>
+                        <strong>${escapeHtml(item.name)}</strong>
+                        <small>${escapeHtml(item.size)} • ₹${item.price}</small>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div class="swiggy-stepper">
+                        <button type="button" onclick="updateQty(${index}, -1)">−</button>
+                        <span>${item.qty}</span>
+                        <button type="button" onclick="updateQty(${index}, 1)">+</button>
+                    </div>
+                    <strong style="min-width:54px;text-align:right;font-size:14px;">₹${item.price * item.qty}</strong>
+                </div>
+            </div>
+        `).join("");
+
+        floatingBar.style.display = "flex";
+        document.getElementById("floatingCartSummary").textContent =
+            `${totalCount} Item${totalCount > 1 ? 's' : ''} | ₹${subtotal}`;
+    }
+
+    const distanceKm = getSelectedDistanceKm();
+    const deliveryCharge = getDeliveryCharge(distanceKm);
+    const grandTotal = subtotal + deliveryCharge;
+
+    document.getElementById("subtotalDisplay").textContent = "₹" + subtotal;
+    document.getElementById("deliveryLabelText").textContent = `Delivery Fee (${distanceKm} km @ ₹${RATE_PER_KM}/km)`;
+    document.getElementById("deliveryChargeDisplay").textContent = "₹" + deliveryCharge;
+    document.getElementById("total").textContent = "₹" + grandTotal;
+}
+
+async function sendOrder() {
+    if (isSubmittingOrder) return;
+
+    if (!isShopCurrentlyOpen()) {
+        showToast("Restaurant abhi offline/band hai, order place nahi ho sakta.");
+        return;
+    }
+
+    if (!customerProfile || !customerProfile.name || !customerProfile.phone) {
+        openSignInModal();
+        showToast("Order place karne ke liye apna naam aur mobile number daalein.");
+        return;
+    }
+
+    if (cart.length === 0) {
+        showToast("Pehle menu se items add karein!");
+        document.getElementById("menu-section").scrollIntoView({ behavior: "smooth" });
+        return;
+    }
+
+    const inputEl = document.getElementById("customerLocationInput");
+    const statusEl = document.getElementById("locationStatus");
+    const manualAddress = inputEl.value.trim();
+
+    if (!manualAddress && !gpsMapLink) {
+        inputEl.classList.add("error-field");
+        statusEl.classList.remove("ok-text");
+        statusEl.classList.add("error-text");
+        statusEl.textContent = "⚠️ Location add kiye bina order confirm nahi hoga! Kripya address type karein ya GPS use karein.";
+        inputEl.focus();
+        showToast("Pehle apni location/address add karein!");
+        return;
+    }
+
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const distanceKm = getSelectedDistanceKm();
+    const deliveryCharge = getDeliveryCharge(distanceKm);
+    const grandTotal = subtotal + deliveryCharge;
+
+    let locationText = "";
+    if (manualAddress && gpsMapLink) {
+        locationText = `${manualAddress}\nMap Link: ${gpsMapLink}`;
+    } else if (gpsMapLink) {
+        locationText = gpsMapLink;
+    } else {
+        locationText = manualAddress;
+    }
+
+    const orderBtn = document.getElementById("placeOrderBtn");
+    isSubmittingOrder = true;
+    const prevBtnHtml = orderBtn.innerHTML;
+    orderBtn.disabled = true;
+    orderBtn.textContent = "Placing Order...";
+
+    let orderId = "";
+    try {
+        if (!window.__vaishnoDb || !window.__vaishnoFirestore) {
+            throw new Error("Database connection ready nahi hai.");
+        }
+        const { collection, addDoc, serverTimestamp } = window.__vaishnoFirestore;
+
+        const savePromise = addDoc(collection(window.__vaishnoDb, "orders"), {
+            customerName: customerProfile.name,
+            customerPhone: customerProfile.phone,
+            customerAddress: locationText,
+            gpsMapLink: gpsMapLink || "",
+            riderMapLink: "",
+            distanceKm,
+            subtotal,
+            deliveryCharge,
+            totalAmount: grandTotal,
+            items: cart.map(c => ({
+                name: `${c.name} (${c.size})`,
+                price: c.price,
+                qty: c.qty
+            })),
+            status: "New",
+            createdAt: serverTimestamp()
+        });
+
+        const timeoutPromise = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error("Request timeout — Firestore ne jawab nahi diya.")), 12000)
+        );
+
+        const docRef = await Promise.race([savePromise, timeoutPromise]);
+        orderId = docRef.id;
+    } catch (err) {
+        console.error("Firestore save error:", err);
+        showToast(err && err.message ? err.message : "Order save karne mein error aaya. Dobara try karein.");
+        isSubmittingOrder = false;
+        orderBtn.disabled = false;
+        orderBtn.innerHTML = prevBtnHtml;
+        return;
+    }
+
+    isSubmittingOrder = false;
+    orderBtn.disabled = false;
+    orderBtn.innerHTML = prevBtnHtml;
+
+    if (orderId) {
+        localStorage.setItem("lastVaishnoOrderId", orderId);
+        cart = [];
+        showCart();
+        window.location.href = `track.html?orderId=${encodeURIComponent(orderId)}`;
+    } else {
+        showToast("Order ID generate nahi ho saka. Kripya dobara try karein.");
+    }
+}
+
+    const inputEl = document.getElementById("customerLocationInput");
+    const statusEl = document.getElementById("locationStatus");
+    const manualAddress = inputEl.value.trim();
+
+    if (!manualAddress && !gpsMapLink) {
+        inputEl.classList.add("error-field");
+        statusEl.classList.remove("ok-text");
+        statusEl.classList.add("error-text");
+        statusEl.textContent = "⚠️ Location add kiye bina order confirm nahi hoga! Kripya address type karein ya GPS use karein.";
+        inputEl.focus();
+        showToast("Pehle apni location/address add karein!");
+        return;
+    }
+
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const distanceKm = getSelectedDistanceKm();
+    const deliveryCharge = getDeliveryCharge(distanceKm);
+    const grandTotal = subtotal + deliveryCharge;
+
+    let locationText = "";
+    if (manualAddress && gpsMapLink) {
+        locationText = `${manualAddress}\nMap Link: ${gpsMapLink}`;
+    } else if (gpsMapLink) {
+        locationText = gpsMapLink;
+    } else {
+        locationText = manualAddress;
+    }
+
+    const orderBtn = document.getElementById("placeOrderBtn");
+    isSubmittingOrder = true;
+    const prevBtnHtml = orderBtn.innerHTML;
+    orderBtn.disabled = true;
+    orderBtn.textContent = "Placing Order...";
+
+    let orderId = "";
+    try {
+        if (window.__vaishnoDb && window.__vaishnoFirestore) {
+            const { collection, addDoc, serverTimestamp } = window.__vaishnoFirestore;
+            const docRef = await addDoc(collection(window.__vaishnoDb, "orders"), {
+                customerName: customerProfile.name,
+                customerPhone: customerProfile.phone,
+                customerAddress: locationText,
+                gpsMapLink: gpsMapLink || "",
+                riderMapLink: "",
+                distanceKm,
+                subtotal,
+                deliveryCharge,
+                totalAmount: grandTotal,
+                items: cart.map(c => ({
+                    name: `${c.name} (${c.size})`,
+                    price: c.price,
+                    qty: c.qty
+                })),
+                status: "New",
+                createdAt: serverTimestamp()
+            });
+            orderId = docRef.id;
+        }
+    } catch (err) {
+        console.error("Firestore save error:", err);
+        showToast("Order save karne mein error aaya. Kripya dobara try karein.");
+        isSubmittingOrder = false;
+        orderBtn.disabled = false;
+        orderBtn.innerHTML = prevBtnHtml;
+        return;
+    }
+
+    isSubmittingOrder = false;
+    orderBtn.disabled = false;
+    orderBtn.innerHTML = prevBtnHtml;
+
+    if (orderId) {
+        localStorage.setItem("lastVaishnoOrderId", orderId);
+        cart = [];
+        showCart();
+        window.location.href = `track.html?orderId=${encodeURIComponent(orderId)}`;
+    } else {
+        showToast("Order ID generate nahi ho saka. Kripya dobara try karein.");
+    }
+}
+
+window.onFirebaseReady = () => {
+    refreshCustomerOrders();
+};
+
+customerProfile = loadSavedProfile();
+updateAccountUI();
+syncStoreUI();
+renderMenu();
+showCart();
+renderCustomerOrdersList();
+
+if (!customerProfile) {
+    openSignInModal();
+} else if (window.__vaishnoDb) {
+    refreshCustomerOrders();
+}
+</script>
+
+</body>
+</html>

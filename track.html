@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Live Order — Shri Vaishno Sudh Soyabeen Chaap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --swiggy-orange: #fc8019;
+    --swiggy-orange-dark: #e46d0d;
+    --swiggy-orange-soft: #fff3e8;
+    --veg-green: #1ba672;
+    --veg-green-dark: #15875c;
+    --blue: #1d4ed8;
+    --blue-soft: #eef6ff;
+    --bg-page: #f4f5f7;
+    --bg-white: #ffffff;
+    --text-main: #1c1e24;
+    --text-sub: #535665;
+    --text-muted: #7e808c;
+    --border-light: #e9e9eb;
+    --shadow-sm: 0 2px 8px rgba(28, 30, 36, 0.06);
+    --shadow-md: 0 8px 24px rgba(28, 30, 36, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding-bottom: 50px;
+}
+
+header {
+    background: var(--bg-white);
+    box-shadow: 0 4px 16px rgba(40, 44, 63, 0.07);
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.brand-logo-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fc8019 0%, #ff5200 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.brand-info h1 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.brand-info span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.back-btn {
+    background: var(--swiggy-orange-soft);
+    color: var(--swiggy-orange-dark);
+    border: 1px solid #ffd2ad;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 10px;
+}
+
+.wrap {
+    max-width: 760px;
+    margin: 22px auto;
+    padding: 0 16px;
+}
+
+.card {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+    margin-bottom: 18px;
+}
+
+.lookup-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.clean-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 11px 14px;
+    border: 1.5px solid #d4d5d9;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    outline: none;
+}
+
+.clean-input:focus {
+    border-color: var(--swiggy-orange);
+}
+
+.btn-orange {
+    background: var(--swiggy-orange);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-orange:hover {
+    background: var(--swiggy-orange-dark);
+}
+
+.btn-green {
+    background: var(--veg-green);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-green:hover:not(:disabled) {
+    background: var(--veg-green-dark);
+}
+
+.btn-green:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--border-light);
+}
+
+.status-pill {
+    background: var(--swiggy-orange-soft);
+    color: var(--swiggy-orange-dark);
+    border: 1px solid #ffd2ad;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+.status-pill.ready {
+    background: #eafaf2;
+    color: var(--veg-green-dark);
+    border-color: #86efac;
+}
+
+.status-pill.ofd {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: #93c5fd;
+}
+
+.status-pill.delivered {
+    background: #eafaf2;
+    color: var(--veg-green-dark);
+    border-color: #bcebd4;
+}
+
+.stopwatch-box {
+    background: #181a20;
+    color: #fff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sw-time {
+    font-variant-numeric: tabular-nums;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fbbf24;
+}
+
+.sw-time.stopped {
+    color: #86efac;
+}
+
+.steps-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0 16px;
+}
+
+.step-box {
+    background: #f4f5f7;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 9px 8px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.step-box.active {
+    background: #eefbf5;
+    border-color: var(--veg-green);
+    color: var(--veg-green-dark);
+}
+
+.info-block {
+    background: #f8f9fb;
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--text-sub);
+}
+
+.info-block strong {
+    color: var(--text-main);
+}
+
+.rider-card-box {
+    background: var(--blue-soft);
+    border: 1px solid #93c5fd;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.info-lbl {
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.info-val {
+    color: var(--text-main);
+    font-weight: 800;
+    text-align: right;
+}
+
+.item-list {
+    list-style: none;
+    margin-top: 8px;
+}
+
+.item-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eceef2;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+}
+
+.item-list li:last-child {
+    border-bottom: none;
+}
+
+.action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.muted-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+
+@media (max-width: 540px) {
+    .steps-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="brand-area">
+        <div class="brand-logo-box">SV</div>
+        <div class="brand-info">
+            <h1>Live Order Tracker</h1>
+            <span>Shri Vaishno Sudh Soyabeen Chaap</span>
+        </div>
+    </a>
+    <a href="index.html" class="back-btn">← Menu & Orders</a>
+</header>
+
+<div class="wrap">
+    <div class="card">
+        <h2 style="font-size:18px;font-weight:800;">Apna Order Track Karein</h2>
+        <p style="font-size:13px;color:var(--text-sub);margin-top:3px;">
+            Order ID daalein ya apna recent order automatic load hoga.
+        </p>
+        <div class="lookup-row">
+            <input type="text" id="orderIdInput" class="clean-input" placeholder="Enter Order ID (e.g. #A1B2C3)">
+            <button type="button" class="btn-orange" onclick="loadOrderByInput()">Track Order</button>
+        </div>
+    </div>
+
+    <div class="card" id="orderTrackerCard" style="display:none;">
+        <div id="orderTrackerBody"></div>
+    </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    getDoc,
+    doc,
+    updateDoc,
+    onSnapshot,
+    query,
+    limit
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCeVxGr5pIeEqUKAl9mF6g-nZ2Vsc_bXIQ",
+    authDomain: "shri-vaishno-sudh-soya-chaap.firebaseapp.com",
+    projectId: "shri-vaishno-sudh-soya-chaap",
+    storageBucket: "shri-vaishno-sudh-soya-chaap.firebasestorage.app",
+    messagingSenderId: "562440040885",
+    appId: "1:562440040885:web:0c43d41ac598e7ea68e9fc",
+    measurementId: "G-N0SQTPBNC2"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let activeUnsubscribe = null;
+let currentTrackedDocId = "";
+let currentTrackedData = null;
+
+const CUSTOMER_STAGES = ["Preparing", "Ready", "Out for Delivery", "Delivered"];
+
+function escapeHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function getSafeExternalUrl(urlStr) {
+    const cleaned = String(urlStr || "").trim();
+    if (!cleaned) return "";
+    const withProtocol = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+    try {
+        const parsed = new URL(withProtocol);
+        return (parsed.protocol === "http:" || parsed.protocol === "https:") ? parsed.href : "";
+    } catch (_) {
+        return "";
+    }
+}
+
+function getStopwatchInfo(createdAt, rawStatus) {
+    const isPickedOrDone = rawStatus === "Picked-Up" || rawStatus === "Out for Delivery" || rawStatus === "Delivered";
+    const stopped = rawStatus === "Ready" || isPickedOrDone;
+    if (!createdAt || typeof createdAt.toDate !== "function") {
+        return { text: stopped ? "Stopped (12:00)" : "12:00", stopped };
+    }
+    const elapsedSec = Math.max(0, Math.floor((Date.now() - createdAt.toDate().getTime()) / 1000));
+    const remSec = Math.max(0, 12 * 60 - elapsedSec);
+    const mm = String(Math.floor(remSec / 60)).padStart(2, "0");
+    const ss = String(remSec % 60).padStart(2, "0");
+    return {
+        text: stopped ? `Stopped (${mm}:${ss})` : `${mm}:${ss}`,
+        stopped
+    };
+}
+
+function renderOrderSnapshot(docId, data) {
+    currentTrackedDocId = docId;
+    currentTrackedData = data;
+
+    const card = document.getElementById("orderTrackerCard");
+    const body = document.getElementById("orderTrackerBody");
+    card.style.display = "block";
+    body.innerHTML = "";
+
+    const rawStatus = data.status || "New";
+    const isOutForDelivery = rawStatus === "Picked-Up" || rawStatus === "Out for Delivery";
+    const isDelivered = rawStatus === "Delivered";
+    const isReady = rawStatus === "Ready";
+
+    const customerStatus = isDelivered
+        ? "Delivered"
+        : isOutForDelivery
+            ? "Out for Delivery"
+            : isReady
+                ? "Ready"
+                : "Preparing";
+
+    const shortCode = docId.slice(-6).toUpperCase();
+    const currentStageIdx = Math.max(0, CUSTOMER_STAGES.indexOf(customerStatus));
+    const sw = getStopwatchInfo(data.createdAt, rawStatus);
+
+    let pillCls = "";
+    if (isDelivered || isReady) pillCls = "ready";
+    else if (isOutForDelivery) pillCls = "ofd";
+
+    const headerDiv = document.createElement("div");
+    headerDiv.className = "status-header";
+    headerDiv.innerHTML = `
+        <div>
+            <strong style="font-size:17px;">Order #${escapeHtml(shortCode)}</strong>
+            <div style="font-size:12.5px;color:var(--text-muted);">Customer: ${escapeHtml(data.customerName || "Customer")} ${data.customerPhone ? "• " + escapeHtml(data.customerPhone) : ""}</div>
+        </div>
+        <span class="status-pill ${pillCls}">${escapeHtml(customerStatus)}</span>
+    `;
+    body.appendChild(headerDiv);
+
+    const stopwatchDiv = document.createElement("div");
+    stopwatchDiv.className = "stopwatch-box";
+    stopwatchDiv.innerHTML = `
+        <span>⏱ Order Preparing Stopwatch (12 Min)</span>
+        <span class="sw-time ${sw.stopped ? "stopped" : ""}">${escapeHtml(sw.text)}</span>
+    `;
+    body.appendChild(stopwatchDiv);
+
+    const stepsDiv = document.createElement("div");
+    stepsDiv.className = "steps-bar";
+    stepsDiv.innerHTML = CUSTOMER_STAGES.map((stage, idx) => `
+        <div class="step-box ${idx <= currentStageIdx ? "active" : ""}">${idx + 1}. ${escapeHtml(stage)}</div>
+    `).join("");
+    body.appendChild(stepsDiv);
+
+    const items = Array.isArray(data.items) ? data.items : [];
+    const itemsBlock = document.createElement("div");
+    itemsBlock.className = "info-block";
+    itemsBlock.innerHTML = `
+        <strong>Order Items</strong>
+        <ul class="item-list">
+            ${items.map(it => {
+                const qty = Number(it.qty) || 1;
+                const price = Number(it.price) || 0;
+                return `<li><span>${escapeHtml(it.name)} × ${qty}</span><strong>₹${price * qty}</strong></li>`;
+            }).join("")}
+        </ul>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;">
+            <span>Delivery Fee</span>
+            <strong>₹${Number(data.deliveryCharge) || 0}</strong>
+        </div>
+        <div style="margin-top:6px;padding-top:8px;border-top:1px solid #e2e5ea;display:flex;justify-content:space-between;font-size:15px;">
+            <strong>Total Paid / Payable</strong>
+            <strong>₹${Number(data.totalAmount) || 0}</strong>
+        </div>
+    `;
+    body.appendChild(itemsBlock);
+
+    if (isOutForDelivery || isDelivered) {
+        const cleanRiderPhone = String(data.riderPhone || "").replace(/\D/g, "");
+        const safeRiderUrl = getSafeExternalUrl(data.riderMapLink);
+        const coordsText = data.riderCoords && data.riderCoords.lat != null && data.riderCoords.lng != null
+            ? `${data.riderCoords.lat}, ${data.riderCoords.lng}`
+            : "Syncing...";
+
+        const riderCard = document.createElement("div");
+        riderCard.className = "rider-card-box";
+        riderCard.innerHTML = `
+            <strong style="color:var(--blue);font-size:14px;">🛵 Rider Details & Live Location</strong>
+            <div class="info-row"><span class="info-lbl">Rider</span><span class="info-val">${escapeHtml(data.riderName || data.assignedRider || "Assigned Rider")}</span></div>
+            <div class="info-row"><span class="info-lbl">Contact Number</span><span class="info-val">${escapeHtml(data.riderPhone || "Not provided")}</span></div>
+            <div class="info-row">
+                <span class="info-lbl">Live Location</span>
+                <span class="info-val">
+                    ${safeRiderUrl
+                        ? `<a href="${escapeHtml(safeRiderUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline;">Live Map Open Karein ➔</a>`
+                        : escapeHtml(coordsText)}
+                </span>
+            </div>
+            ${cleanRiderPhone ? `<a href="tel:${escapeHtml(cleanRiderPhone)}" class="btn-green" style="margin-top:6px;">📞 Call Rider</a>` : ""}
+        `;
+        body.appendChild(riderCard);
+    }
+
+    const addrBlock = document.createElement("div");
+    addrBlock.className = "info-block";
+    addrBlock.innerHTML = `
+        <strong>Delivery Address</strong>
+        <div style="margin-top:4px;white-space:pre-line;">${escapeHtml(data.customerAddress || "Address not provided")}</div>
+    `;
+    body.appendChild(addrBlock);
+
+    const riderActionRow = document.createElement("div");
+    riderActionRow.className = "action-row";
+
+    const safeRiderUrl = getSafeExternalUrl(data.riderMapLink);
+    if (safeRiderUrl && (isOutForDelivery || isDelivered)) {
+        const riderLink = document.createElement("a");
+        riderLink.className = "btn-orange";
+        riderLink.href = safeRiderUrl;
+        riderLink.target = "_blank";
+        riderLink.rel = "noopener noreferrer";
+        riderLink.textContent = "📍 Track Rider Location";
+        riderActionRow.appendChild(riderLink);
+    }
+
+    if (rawStatus !== "Delivered") {
+        const receiveBtn = document.createElement("button");
+        receiveBtn.type = "button";
+        receiveBtn.className = "btn-green";
+        receiveBtn.textContent = "✔ Order Received";
+        receiveBtn.addEventListener("click", async () => {
+            receiveBtn.disabled = true;
+            receiveBtn.textContent = "Updating...";
+            try {
+                await updateDoc(doc(db, "orders", docId), { status: "Delivered" });
+            } catch (err) {
+                console.error(err);
+                receiveBtn.disabled = false;
+                receiveBtn.textContent = "✔ Order Received";
+            }
+        });
+        riderActionRow.appendChild(receiveBtn);
+    }
+
+    body.appendChild(riderActionRow);
+
+    const noteEl = document.createElement("p");
+    noteEl.className = "muted-note";
+    noteEl.textContent = isDelivered
+        ? "Order Delivered mark ho chuka hai. Dhanyawad!"
+        : isOutForDelivery
+            ? "Aapka order Out for Delivery hai. Upar rider ki contact detail aur live location di gayi hai."
+            : "Order milne ke baad '✔ Order Received' dabayein taaki status Delivered mark ho jaye.";
+    body.appendChild(noteEl);
+}
+
+setInterval(() => {
+    if (currentTrackedDocId && currentTrackedData) {
+        renderOrderSnapshot(currentTrackedDocId, currentTrackedData);
+    }
+}, 1000);
+
+async function resolveAndSubscribeOrder(rawId) {
+    const cleaned = String(rawId || "").trim().replace(/^#/, "");
+    if (!cleaned) return;
+
+    if (activeUnsubscribe) {
+        activeUnsubscribe();
+        activeUnsubscribe = null;
+    }
+
+    let targetDocId = cleaned;
+    if (cleaned.length < 12) {
+        const upper = cleaned.toUpperCase();
+        const snapList = await getDocs(query(collection(db, "orders"), limit(100)));
+        const found = snapList.docs.find(d => d.id.slice(-6).toUpperCase() === upper || d.id.toUpperCase() === upper);
+        if (!found) {
+            const card = document.getElementById("orderTrackerCard");
+            card.style.display = "block";
+            document.getElementById("orderTrackerBody").innerHTML =
+                `<p style="color:#dc2626;font-weight:700;">Order #${escapeHtml(upper)} nahi mila.</p>`;
+            return;
+        }
+        targetDocId = found.id;
+    } else {
+        const checkSnap = await getDoc(doc(db, "orders", targetDocId));
+        if (!checkSnap.exists()) {
+            const card = document.getElementById("orderTrackerCard");
+            card.style.display = "block";
+            document.getElementById("orderTrackerBody").innerHTML =
+                `<p style="color:#dc2626;font-weight:700;">Order ID nahi mila.</p>`;
+            return;
+        }
+    }
+
+    localStorage.setItem("lastVaishnoOrderId", targetDocId);
+    activeUnsubscribe = onSnapshot(doc(db, "orders", targetDocId), (snap) => {
+        if (snap.exists()) {
+            renderOrderSnapshot(snap.id, snap.data());
+        }
+    });
+}
+
+window.loadOrderByInput = () => {
+    const val = document.getElementById("orderIdInput").value;
+    resolveAndSubscribeOrder(val);
+};
+
+const params = new URLSearchParams(window.location.search);
+const initialId = params.get("orderId") || localStorage.getItem("lastVaishnoOrderId") || "";
+if (initialId) {
+    document.getElementById("orderIdInput").value = initialId.length > 8 ? initialId.slice(-6).toUpperCase() : initialId;
+    resolveAndSubscribeOrder(initialId);
+}
+</script>
+
+</body>
+</html>
