@@ -241,8 +241,8 @@
     const db = getFirestore(app);
 
     // Restaurant coordinates (Abohar)
-    const SHOP_LAT = 30.1445;
-    const SHOP_LNG = 74.1995;
+    const SHOP_LAT = 30.14299;
+    const SHOP_LNG = 74.198492;
     const SESSION_KEY = "sv_rider_session_v2";
 
     let currentRider = null;
@@ -286,7 +286,8 @@
 
     function computeEtaToShop(lat, lng) {
       const distKm = Number(haversineKm(lat, lng, SHOP_LAT, SHOP_LNG).toFixed(2));
-      const etaMins = Math.max(1, Math.round((distKm / 24) * 60)); // ~24 km/h city bike avg
+      const avgSpeedKmh = distKm > 25 ? 55 : 30;
+      const etaMins = Math.max(1, Math.round((distKm / avgSpeedKmh) * 60));
       return { distKm, etaMins };
     }
 
