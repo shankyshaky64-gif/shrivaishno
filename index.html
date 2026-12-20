@@ -1643,6 +1643,7 @@ onSnapshot(doc(db, "storeConfig", "menu"), (snap) => {
     }
 });
 
+window.dispatchEvent(new Event("vaishno:firebase-ready"));
 if (typeof window.onFirebaseReady === "function") {
     window.onFirebaseReady();
 }
@@ -2138,7 +2139,13 @@ async function refreshCustomerOrders() {
             limit(30)
         );
         const snap = await getDocs(q);
-        customerOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        customerOrders = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => {
+                const tA = a.createdAt && typeof a.createdAt.toDate === "function" ? a.createdAt.toDate().getTime() : 0;
+                const tB = b.createdAt && typeof b.createdAt.toDate === "function" ? b.createdAt.toDate().getTime() : 0;
+                return tB - tA;
+            });
         renderActiveOrderBanner(customerOrders);
         renderCustomerOrdersList();
     } catch (err) {
@@ -2594,90 +2601,13 @@ async function sendOrder() {
     }
 }
 
-    const inputEl = document.getElementById("customerLocationInput");
-    const statusEl = document.getElementById("locationStatus");
-    const manualAddress = inputEl.value.trim();
-
-    if (!manualAddress && !gpsMapLink) {
-        inputEl.classList.add("error-field");
-        statusEl.classList.remove("ok-text");
-        statusEl.classList.add("error-text");
-        statusEl.textContent = "⚠️ Location add kiye bina order confirm nahi hoga! Kripya address type karein ya GPS use karein.";
-        inputEl.focus();
-        showToast("Pehle apni location/address add karein!");
-        return;
-    }
-
-    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-    const distanceKm = getSelectedDistanceKm();
-    const deliveryCharge = getDeliveryCharge(distanceKm);
-    const grandTotal = subtotal + deliveryCharge;
-
-    let locationText = "";
-    if (manualAddress && gpsMapLink) {
-        locationText = `${manualAddress}\nMap Link: ${gpsMapLink}`;
-    } else if (gpsMapLink) {
-        locationText = gpsMapLink;
-    } else {
-        locationText = manualAddress;
-    }
-
-    const orderBtn = document.getElementById("placeOrderBtn");
-    isSubmittingOrder = true;
-    const prevBtnHtml = orderBtn.innerHTML;
-    orderBtn.disabled = true;
-    orderBtn.textContent = "Placing Order...";
-
-    let orderId = "";
-    try {
-        if (window.__vaishnoDb && window.__vaishnoFirestore) {
-            const { collection, addDoc, serverTimestamp } = window.__vaishnoFirestore;
-            const docRef = await addDoc(collection(window.__vaishnoDb, "orders"), {
-                customerName: customerProfile.name,
-                customerPhone: customerProfile.phone,
-                customerAddress: locationText,
-                gpsMapLink: gpsMapLink || "",
-                riderMapLink: "",
-                distanceKm,
-                subtotal,
-                deliveryCharge,
-                totalAmount: grandTotal,
-                items: cart.map(c => ({
-                    name: `${c.name} (${c.size})`,
-                    price: c.price,
-                    qty: c.qty
-                })),
-                status: "New",
-                createdAt: serverTimestamp()
-            });
-            orderId = docRef.id;
-        }
-    } catch (err) {
-        console.error("Firestore save error:", err);
-        showToast("Order save karne mein error aaya. Kripya dobara try karein.");
-        isSubmittingOrder = false;
-        orderBtn.disabled = false;
-        orderBtn.innerHTML = prevBtnHtml;
-        return;
-    }
-
-    isSubmittingOrder = false;
-    orderBtn.disabled = false;
-    orderBtn.innerHTML = prevBtnHtml;
-
-    if (orderId) {
-        localStorage.setItem("lastVaishnoOrderId", orderId);
-        cart = [];
-        showCart();
-        window.location.href = `track.html?orderId=${encodeURIComponent(orderId)}`;
-    } else {
-        showToast("Order ID generate nahi ho saka. Kripya dobara try karein.");
-    }
-}
-
 window.onFirebaseReady = () => {
     refreshCustomerOrders();
 };
+
+window.addEventListener("vaishno:firebase-ready", () => {
+    refreshCustomerOrders();
+});
 
 customerProfile = loadSavedProfile();
 updateAccountUI();

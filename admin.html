@@ -1,4 +1,4 @@
-       <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -1593,7 +1593,7 @@
 
               <div class="stopwatch-bar">
                 <span>⏱ Prep Stopwatch (12 Min)</span>
-                <span class="sw-val ${sw.stopped ? "stopped" : ""}">${escapeHtml(sw.text)}</span>
+                <span class="sw-val ${sw.stopped ? "stopped" : ""}" data-sw-id="${escapeHtml(snap.id)}">${escapeHtml(sw.text)}</span>
               </div>
 
               ${isOutOfRange ? `<div class="oor-flag-box">🚨 OUT OF RANGE: ${escapeHtml(rangeCheck.reason)}</div>` : ""}
@@ -1790,7 +1790,15 @@
       }
 
       setInterval(() => {
-        if (latestDocs.length) renderOrders(latestDocs);
+        if (!latestDocs.length) return;
+        latestDocs.forEach(snap => {
+          const el = ordersGrid.querySelector(`[data-sw-id="${snap.id}"]`);
+          if (!el) return;
+          const data = snap.data();
+          const sw = getStopwatchInfo(data.createdAt, data.status || "New");
+          el.textContent = sw.text;
+          el.classList.toggle("stopped", sw.stopped);
+        });
       }, 1000);
 
       async function saveMenuItemsToCloud(itemsArray) {

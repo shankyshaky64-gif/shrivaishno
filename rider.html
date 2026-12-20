@@ -494,7 +494,7 @@
 
             <div class="stopwatch-box">
               <span>⏱ 12-Min Prep Stopwatch</span>
-              <span class="stopwatch-time ${sw.stopped ? "stopped" : ""}">${esc(sw.text)}</span>
+              <span class="stopwatch-time ${sw.stopped ? "stopped" : ""}" data-sw-id="${esc(snap.id)}">${esc(sw.text)}</span>
             </div>
 
             <div class="info-box">
@@ -575,7 +575,15 @@
     }
 
     setInterval(() => {
-      if (currentRider && latestOrders.length) renderRiderOrders();
+      if (!currentRider || !latestOrders.length) return;
+      latestOrders.forEach(snap => {
+        const el = document.querySelector(`[data-sw-id="${snap.id}"]`);
+        if (!el) return;
+        const d = snap.data();
+        const sw = getStopwatchText(d.createdAt, d.status || "New");
+        el.textContent = sw.text;
+        el.classList.toggle("stopped", sw.stopped);
+      });
     }, 1000);
 
     function startOrdersListener() {

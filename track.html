@@ -609,9 +609,12 @@ function renderOrderSnapshot(docId, data) {
 }
 
 setInterval(() => {
-    if (currentTrackedDocId && currentTrackedData) {
-        renderOrderSnapshot(currentTrackedDocId, currentTrackedData);
-    }
+    if (!currentTrackedDocId || !currentTrackedData) return;
+    const swEl = document.querySelector("#orderTrackerBody .sw-time");
+    if (!swEl) return;
+    const sw = getStopwatchInfo(currentTrackedData.createdAt, currentTrackedData.status || "New");
+    swEl.textContent = sw.text;
+    swEl.classList.toggle("stopped", sw.stopped);
 }, 1000);
 
 async function resolveAndSubscribeOrder(rawId) {
